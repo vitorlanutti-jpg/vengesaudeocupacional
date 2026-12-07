@@ -1,7 +1,7 @@
 import { Link, useRouterState } from "@tanstack/react-router";
 import { useEffect, useState, type ReactNode } from "react";
 import imgLogo from "../../venge-logo-branco.png";
-import { BASE_CSS, EXTRA_CSS } from "./css";
+import { BASE_CSS, EXTRA_CSS, POST_CSS } from "./css";
 import { ADDRESS_LINE, BRAND, INSTAGRAM, NAV, PHONE_DISPLAY, PHONE_TEL, SERVICES, waLink } from "./content";
 
 const FAB_ICON =
@@ -34,7 +34,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
 
   return (
     <>
-      <style dangerouslySetInnerHTML={{ __html: BASE_CSS + EXTRA_CSS }} />
+      <style dangerouslySetInnerHTML={{ __html: BASE_CSS + EXTRA_CSS + POST_CSS }} />
       <header>
         <div className="wrap nav">
           <Link to="/" aria-label={BRAND}>

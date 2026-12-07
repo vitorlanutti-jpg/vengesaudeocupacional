@@ -48,3 +48,20 @@ a.card{display:block}
  body{padding-bottom:52px}
 }
 `;
+
+export const POST_CSS = `
+.post{max-width:780px;margin:0 auto}
+.post h2{font-size:clamp(22px,2.6vw,28px);margin:38px 0 12px}
+.post p{color:var(--ink);font-size:17.5px;margin:0 0 16px;max-width:none}
+.post ul{margin:0 0 18px 22px;list-style:disc}
+.post li{font-size:17px;margin-bottom:8px}
+.post .tbl{overflow-x:auto;margin:6px 0 20px}
+.post table{border-collapse:collapse;width:100%;font-size:15.5px;background:#fff;border:1px solid var(--line)}
+.post th,.post td{padding:12px 14px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.post th{background:var(--pet);color:var(--cre);font-weight:600}
+.pcta{background:var(--pet);color:var(--cre);border-radius:22px;padding:30px;margin:34px 0}
+.pcta p{color:var(--cre);margin-bottom:16px}
+.meta{font-size:14px;opacity:.75;margin-top:6px}
+.blogcard .meta{color:var(--mut);opacity:1;margin-top:12px;font-size:13.5px}
+.disc2{font-size:13.5px;color:var(--mut);margin-top:30px}
+`;
