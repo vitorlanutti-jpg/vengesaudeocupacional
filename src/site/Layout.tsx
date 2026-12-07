@@ -80,6 +80,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
             <a href={INSTAGRAM} target="_blank" rel="noopener">
               @vengesaudeocupacional
             </a>
+            <Link to="/cidades">Cidades atendidas</Link>
             <Link to="/privacidade">Política de privacidade</Link>
             <span suppressHydrationWarning>© {new Date().getFullYear()} {BRAND}</span>
           </div>

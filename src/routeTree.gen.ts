@@ -17,6 +17,8 @@ import { Route as SobreRouteImport } from './routes/sobre'
 import { Route as VengeEssencialRouteImport } from './routes/venge-essencial'
 import { Route as BlogIndexRouteImport } from './routes/blog/index'
 import { Route as BlogSlugRouteImport } from './routes/blog/$slug'
+import { Route as CidadesIndexRouteImport } from './routes/cidades/index'
+import { Route as CidadesSlugRouteImport } from './routes/cidades/$slug'
 import { Route as ServicosIndexRouteImport } from './routes/servicos/index'
 import { Route as ServicosSlugRouteImport } from './routes/servicos/$slug'
 
@@ -60,6 +62,16 @@ const BlogSlugRoute = BlogSlugRouteImport.update({
   path: '/blog/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CidadesIndexRoute = CidadesIndexRouteImport.update({
+  id: '/cidades/',
+  path: '/cidades/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CidadesSlugRoute = CidadesSlugRouteImport.update({
+  id: '/cidades/$slug',
+  path: '/cidades/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ServicosIndexRoute = ServicosIndexRouteImport.update({
   id: '/servicos/',
   path: '/servicos/',
@@ -79,8 +91,10 @@ export interface FileRoutesByFullPath {
   '/sobre': typeof SobreRoute
   '/venge-essencial': typeof VengeEssencialRoute
   '/blog/$slug': typeof BlogSlugRoute
+  '/cidades/$slug': typeof CidadesSlugRoute
   '/servicos/$slug': typeof ServicosSlugRoute
   '/blog/': typeof BlogIndexRoute
+  '/cidades/': typeof CidadesIndexRoute
   '/servicos/': typeof ServicosIndexRoute
 }
 export interface FileRoutesByTo {
@@ -91,8 +105,10 @@ export interface FileRoutesByTo {
   '/sobre': typeof SobreRoute
   '/venge-essencial': typeof VengeEssencialRoute
   '/blog/$slug': typeof BlogSlugRoute
+  '/cidades/$slug': typeof CidadesSlugRoute
   '/servicos/$slug': typeof ServicosSlugRoute
   '/blog': typeof BlogIndexRoute
+  '/cidades': typeof CidadesIndexRoute
   '/servicos': typeof ServicosIndexRoute
 }
 export interface FileRoutesById {
@@ -104,8 +120,10 @@ export interface FileRoutesById {
   '/sobre': typeof SobreRoute
   '/venge-essencial': typeof VengeEssencialRoute
   '/blog/$slug': typeof BlogSlugRoute
+  '/cidades/$slug': typeof CidadesSlugRoute
   '/servicos/$slug': typeof ServicosSlugRoute
   '/blog/': typeof BlogIndexRoute
+  '/cidades/': typeof CidadesIndexRoute
   '/servicos/': typeof ServicosIndexRoute
 }
 export interface FileRouteTypes {
@@ -118,8 +136,10 @@ export interface FileRouteTypes {
     | '/sobre'
     | '/venge-essencial'
     | '/blog/$slug'
+    | '/cidades/$slug'
     | '/servicos/$slug'
     | '/blog/'
+    | '/cidades/'
     | '/servicos/'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -130,8 +150,10 @@ export interface FileRouteTypes {
     | '/sobre'
     | '/venge-essencial'
     | '/blog/$slug'
+    | '/cidades/$slug'
     | '/servicos/$slug'
     | '/blog'
+    | '/cidades'
     | '/servicos'
   id:
     | '__root__'
@@ -142,8 +164,10 @@ export interface FileRouteTypes {
     | '/sobre'
     | '/venge-essencial'
     | '/blog/$slug'
+    | '/cidades/$slug'
     | '/servicos/$slug'
     | '/blog/'
+    | '/cidades/'
     | '/servicos/'
   fileRoutesById: FileRoutesById
 }
@@ -155,8 +179,10 @@ export interface RootRouteChildren {
   SobreRoute: typeof SobreRoute
   VengeEssencialRoute: typeof VengeEssencialRoute
   BlogSlugRoute: typeof BlogSlugRoute
+  CidadesSlugRoute: typeof CidadesSlugRoute
   ServicosSlugRoute: typeof ServicosSlugRoute
   BlogIndexRoute: typeof BlogIndexRoute
+  CidadesIndexRoute: typeof CidadesIndexRoute
   ServicosIndexRoute: typeof ServicosIndexRoute
 }
 
@@ -218,6 +244,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BlogSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/cidades/': {
+      id: '/cidades/'
+      path: '/cidades'
+      fullPath: '/cidades/'
+      preLoaderRoute: typeof CidadesIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/cidades/$slug': {
+      id: '/cidades/$slug'
+      path: '/cidades/$slug'
+      fullPath: '/cidades/$slug'
+      preLoaderRoute: typeof CidadesSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/servicos/': {
       id: '/servicos/'
       path: '/servicos'
@@ -243,8 +283,10 @@ const rootRouteChildren: RootRouteChildren = {
   SobreRoute: SobreRoute,
   VengeEssencialRoute: VengeEssencialRoute,
   BlogSlugRoute: BlogSlugRoute,
+  CidadesSlugRoute: CidadesSlugRoute,
   ServicosSlugRoute: ServicosSlugRoute,
   BlogIndexRoute: BlogIndexRoute,
+  CidadesIndexRoute: CidadesIndexRoute,
   ServicosIndexRoute: ServicosIndexRoute,
 }
 export const routeTree = rootRouteImport

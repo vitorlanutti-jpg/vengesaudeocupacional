@@ -25,6 +25,8 @@ describe("App routing", () => {
     "/contato",
     "/privacidade",
     "/blog",
+    "/cidades",
+    "/cidades/dracena",
     "/blog/aso-admissional-periodico-e-demissional-diferencas-prazos-e-quem-paga",
   ])("matches a page for %s", (path) => {
     const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
