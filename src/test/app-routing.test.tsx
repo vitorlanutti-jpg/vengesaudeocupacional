@@ -14,4 +14,18 @@ describe("App routing", () => {
 
     expect(matches.at(-1)?.routeId).not.toBe(rootRouteId);
   });
+
+  it.each([
+    "/servicos",
+    "/servicos/pgr",
+    "/servicos/esocial-sst",
+    "/venge-essencial",
+    "/contadores",
+    "/sobre",
+    "/contato",
+    "/privacidade",
+  ])("matches a page for %s", (path) => {
+    const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
+    expect(router.matchRoutes(path).at(-1)?.routeId).not.toBe(rootRouteId);
+  });
 });

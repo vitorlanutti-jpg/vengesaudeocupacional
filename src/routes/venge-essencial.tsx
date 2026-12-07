@@ -1,0 +1,112 @@
+import { Link, createFileRoute } from "@tanstack/react-router";
+import { PageHero, SiteLayout } from "@/site/Layout";
+import { waLink } from "@/site/content";
+import { breadcrumb, pageHead } from "@/site/seo";
+
+const INCLUDES = [
+  "Diagnóstico em 10 minutos do que se aplica ao seu negócio",
+  "Checklist de segurança por tipo de negócio",
+  "Ficha de EPI e modelo de ordem de serviço",
+  "Selo “Empresa assessorada” para imprimir e colocar na parede",
+  "Transmissão dos eventos de SST no eSocial e alertas de prazos",
+  "Tira-dúvidas mensal, com resposta em até 2 dias úteis",
+  "Aviso quando uma norma que afeta o seu porte mudar",
+];
+const NOT = [
+  "PGR, PCMSO, LTCAT, LTIP e demais documentos exigidos por lei: a Venge elabora à parte, quando o seu negócio precisar",
+  "Exames ocupacionais e treinamentos de NR: contratados separadamente",
+];
+const FAQ = [
+  ["A Venge Essencial substitui o PGR e o PCMSO?", "Não. Ela organiza a sua rotina, avisa prazos e tira dúvidas. Os documentos exigidos por lei são elaborados à parte, quando o seu negócio precisar."],
+  ["Posso cancelar quando quiser?", "Sim. A assinatura é mensal e pode ser cancelada a qualquer momento."],
+  ["Para quem é o Essencial?", "Para MEI, microempresas e pequenas empresas que querem uma rotina de SST organizada, com custo previsível."],
+  ["Como assino e pago?", "Por enquanto, a contratação é feita pelo WhatsApp. Chame a equipe e combinamos a forma de pagamento."],
+];
+
+export const Route = createFileRoute("/venge-essencial")({
+  head: () =>
+    pageHead({
+      title: "Venge Essencial: consultoria de SST por R$ 59,90/mês | Presidente Prudente",
+      description:
+        "Assinatura mensal de consultoria preventiva em SST para MEI, micro e pequenas empresas: diagnóstico, checklists, alertas de prazo e eSocial. R$ 59,90 por mês.",
+      path: "/venge-essencial",
+      jsonLd: [
+        breadcrumb([["Início", "/"], ["Venge Essencial", "/venge-essencial"]]),
+        {
+          "@type": "FAQPage",
+          mainEntity: FAQ.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })),
+        },
+      ],
+    }),
+  component: Page,
+});
+
+function Page() {
+  const wa = waLink("Olá! Quero assinar o Venge Essencial (página /venge-essencial).");
+  return (
+    <SiteLayout>
+      <PageHero
+        crumbs={[["Início", "/"], ["Venge Essencial"]]}
+        h1="Venge Essencial: consultoria preventiva no seu bolso"
+        lead="Para MEI, micro e pequenas empresas que querem a rotina de SST organizada, com prazos sob controle e dúvidas respondidas, por menos de R$ 2 por dia."
+      >
+        <a className="btn btn-lim" href={wa} target="_blank" rel="noopener">
+          Quero assinar o Essencial →
+        </a>
+      </PageHero>
+      <section className="pg">
+        <div className="wrap cols">
+          <div>
+            <div className="blk">
+              <h2>O que está incluído</h2>
+              <ul>
+                {INCLUDES.map((i) => (
+                  <li key={i}>{i}</li>
+                ))}
+              </ul>
+            </div>
+            <div className="blk warn">
+              <h2>O que não está incluído</h2>
+              <ul>
+                {NOT.map((i) => (
+                  <li key={i}>{i}</li>
+                ))}
+              </ul>
+              <p style={{ marginTop: 16 }}>
+                A Venge Essencial é consultoria preventiva e organização. Precisa dos documentos? Veja os{" "}
+                <Link to="/servicos" style={{ textDecoration: "underline" }}>
+                  serviços completos
+                </Link>
+                .
+              </p>
+            </div>
+            <div className="blk">
+              <h2>Perguntas frequentes</h2>
+              {FAQ.map(([q, a]) => (
+                <details key={q}>
+                  <summary>{q}</summary>
+                  <p>{a}</p>
+                </details>
+              ))}
+            </div>
+          </div>
+          <aside className="side" style={{ textAlign: "center" }}>
+            <span className="tag" style={{ display: "inline-block", background: "var(--lim)", color: "var(--pet)", fontWeight: 700, fontSize: 12.5, letterSpacing: ".14em", textTransform: "uppercase", padding: "6px 14px", borderRadius: 999 }}>
+              Assinatura mensal
+            </span>
+            <div style={{ fontSize: 56, fontWeight: 800, letterSpacing: "-.03em", margin: "20px 0 4px", lineHeight: 1 }}>
+              R$ 59,90<small style={{ fontSize: 18, fontWeight: 500, opacity: 0.7 }}> /mês</small>
+            </div>
+            <p>Menos de R$ 2 por dia. Cancele quando quiser.</p>
+            <a className="btn btn-lim" href={wa} target="_blank" rel="noopener">
+              Começar agora
+            </a>
+            <Link className="btn btn-out" to="/contato">
+              Falar com um consultor
+            </Link>
+          </aside>
+        </div>
+      </section>
+    </SiteLayout>
+  );
+}
