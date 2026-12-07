@@ -309,6 +309,138 @@ export const POSTS: Post[] = [
       { q: "O FAP é o mesmo para todos os CNPJs da empresa?", a: "Não. O FAP é calculado por estabelecimento, identificado pelo CNPJ completo." },
     ],
   },
+  {
+    slug: "portaria-mte-2002-2026-por-que-a-fiscalizacao-de-sst-vai-triplicar-e-como-se-preparar",
+    title: "Portaria MTE nº 2.002/2026: por que a fiscalização de SST vai triplicar e como se preparar",
+    metaTitle: "Portaria MTE 2.002/2026: meta de 32.342 ações fiscais em SST | Venge",
+    description:
+      "A Portaria MTE 2.002/2026 fixa a meta de 32.342 ações fiscais diretas em SST em 2027, contra 10.784 em 2025. Entenda o que isso significa e o checklist para a sua empresa.",
+    date: "2026-12-07",
+    minutes: 5,
+    service: "pgr",
+    intro:
+      "A Portaria MTE nº 2.002, de 12 de novembro de 2026, ajusta o Plano Estratégico do Ministério do Trabalho e fixa a meta de 32.342 ações fiscais diretas em segurança e saúde no trabalho (SST) em 2027. Em 2025, o número de referência foi 10.784. Na prática, a meta é cerca de três vezes maior.",
+    body: [
+      { t: "h2", v: "O que a Portaria diz, exatamente?" },
+      { t: "p", v: "A Portaria 2.002/2026 altera os anexos do Plano Estratégico do MTE e desdobra as metas anuais da Secretaria de Inspeção do Trabalho em metas trimestrais. Entre os indicadores está o número de ações fiscais diretas em SST com redução de riscos." },
+      { t: "table", head: ["Ano", "Meta de ações fiscais diretas em SST"], rows: [
+        ["2023", "6.080"],
+        ["2024", "6.740"],
+        ["2025", "10.784"],
+        ["2026", "20.008"],
+        ["2027", "32.342"],
+      ] },
+      { t: "h2", v: "Isso quer dizer que haverá multa para todo mundo?" },
+      { t: "p", v: "Não. É uma meta de atuação do órgão, não uma lista de empresas nem uma previsão de autos de infração. O que ela indica é a direção: mais ações de fiscalização em SST, ano após ano. Quanto mais ações, maior a chance de a sua empresa ser visitada ou notificada." },
+      { t: "h2", v: "O que a fiscalização costuma pedir primeiro?" },
+      { t: "ul", v: [
+        "PGR com inventário de riscos e plano de ação atualizados",
+        "PCMSO e ASO de cada trabalhador dentro da validade",
+        "Certificados de treinamentos exigidos pela atividade, como NR-35 e NR-12",
+        "Evidências de entrega de EPI e de treinamento para o uso",
+        "Eventos de SST enviados ao eSocial, sem divergência com os documentos",
+      ] },
+      { t: "h2", v: "Checklist de preparação para 2027" },
+      { t: "ul", v: [
+        "Confirme a data de elaboração e a última revisão do PGR",
+        "Liste os trabalhadores com exame vencido ou a vencer",
+        "Cruze os treinamentos exigidos por função com os certificados que a empresa tem",
+        "Compare o que foi enviado ao eSocial com os ASO e laudos arquivados",
+        "Nomeie quem recebe a fiscalização e onde ficam os documentos",
+      ] },
+      { t: "p", v: "A meta é um indicador interno do Ministério. Para saber o que se aplica à sua atividade, o caminho é revisar os documentos e treinamentos antes que alguém peça." },
+      { t: "cta", v: "Quer saber se a sua empresa está pronta para uma fiscalização em SST? O diagnóstico é gratuito.", label: "Pedir diagnóstico gratuito", to: "/contato" },
+    ],
+    faq: [
+      { q: "A Portaria 2.002/2026 cria novas obrigações para as empresas?", a: "Não. Ela trata das metas do Plano Estratégico do MTE e da Secretaria de Inspeção do Trabalho. As obrigações das empresas continuam nas NRs e na legislação." },
+      { q: "Os 32.342 são multas ou visitas?", a: "São a meta de ações fiscais diretas em SST com redução de riscos, que é um indicador do Ministério. Não é um número de multas." },
+      { q: "Pequenas empresas também são fiscalizadas?", a: "Sim, a fiscalização pode alcançar empresas de qualquer porte. O que muda é o enquadramento de cada obrigação, que o PGR e o PCMSO definem." },
+    ],
+  },
+  {
+    slug: "contador-sua-responsabilidade-no-esocial-sst-dos-clientes-e-como-se-proteger",
+    title: "Contador: sua responsabilidade no eSocial SST dos clientes (e como se proteger)",
+    metaTitle: "Contador e eSocial SST: responsabilidade e como se proteger | Venge",
+    description:
+      "A responsabilidade pelos eventos S-2210, S-2220 e S-2240 é do empregador. Entenda o que o contador pode assumir, o que precisa constar em contrato e como se proteger.",
+    date: "2026-12-07",
+    minutes: 5,
+    service: "esocial-sst",
+    intro:
+      "A responsabilidade pelas informações de SST no eSocial é do empregador, que pode delegar o envio a terceiros, inclusive ao escritório contábil. O que o contador deve fazer é definir por escrito o que assume e o que depende de documento técnico do cliente.",
+    body: [
+      { t: "h2", v: "Quais são os eventos de SST no eSocial?" },
+      { t: "ul", v: [
+        "S-2210: comunicação de acidente de trabalho (CAT)",
+        "S-2220: monitoramento da saúde do trabalhador (exames e ASO)",
+        "S-2240: condições ambientais do trabalho e agentes nocivos",
+      ] },
+      { t: "h2", v: "De quem é a responsabilidade?" },
+      { t: "p", v: "Do empregador. Ele pode outorgar o envio a terceiros, como clínica de medicina do trabalho, consultoria de SST ou o próprio escritório contábil. A entidade da categoria contábil orienta os escritórios a não assumirem obrigações de SST que não fazem parte da atividade contábil." },
+      { t: "h2", v: "Por que o problema chega ao contador?" },
+      { t: "p", v: "O escritório já envia os eventos de vínculo e remuneração, e o cliente tende a presumir que os de SST também estão ali. O contador depende de informação que não produz: ASO, laudos, CAT e dados do PGR e do PCMSO." },
+      { t: "h2", v: "Como se proteger" },
+      { t: "ul", v: [
+        "Deixe no contrato o que o escritório faz e o que não faz em SST",
+        "Exija que o cliente entregue os documentos técnicos (ASO, PGR, PCMSO, laudos) com prazo",
+        "Registre por escrito as solicitações e as respostas",
+        "Indique um parceiro técnico para elaborar e conferir os documentos",
+        "Combine o fluxo de acidente: quem comunica a CAT e em quanto tempo",
+      ] },
+      { t: "p", v: "O S-2240, por exemplo, depende de informações técnicas que só o responsável por PGR e laudos tem. Sem esse dado, o evento sai errado ou nem sai." },
+      { t: "cta", v: "Quer um parceiro técnico para o SST dos seus clientes? Conheça a parceria da Venge com escritórios contábeis.", label: "Conhecer a parceria", to: "/contadores" },
+    ],
+    faq: [
+      { q: "O contador é obrigado a enviar os eventos de SST?", a: "A responsabilidade legal é do empregador. O contador só envia se for contratado e o contrato definir isso." },
+      { q: "Quem fornece as informações do S-2240?", a: "Quem elabora o PGR e os laudos técnicos, como o LTCAT, a partir da avaliação dos riscos da empresa." },
+      { q: "Como evitar que o cliente me culpe por multa?", a: "Com contrato claro, prazo para o cliente enviar os documentos e registro por escrito das solicitações." },
+    ],
+  },
+  {
+    slug: "abri-uma-empresa-em-prudente-checklist-de-sst-para-os-primeiros-90-dias",
+    title: "Abri uma empresa em Prudente: checklist de SST para os primeiros 90 dias",
+    metaTitle: "Abri uma empresa: checklist de SST para os primeiros 90 dias | Venge",
+    description:
+      "Checklist de segurança e saúde ocupacional para quem abriu empresa em Presidente Prudente: PGR, PCMSO, ASO admissional, treinamentos, EPI e eSocial, na ordem prática.",
+    date: "2026-12-07",
+    minutes: 4,
+    service: "pgr",
+    intro:
+      "Quem abre uma empresa e contrata o primeiro funcionário precisa ter, nesta ordem: o ASO admissional antes de o trabalhador começar, o PGR da empresa, o PCMSO e os treinamentos que a função exige. Os 90 dias abaixo são uma sugestão prática de organização, não um prazo legal.",
+    body: [
+      { t: "h2", v: "Antes de contratar" },
+      { t: "ul", v: [
+        "Identifique o grau de risco e a atividade da empresa, que definem as obrigações",
+        "Procure um médico do trabalho para o PCMSO e um profissional de SST para o PGR",
+        "Defina a função e os riscos do primeiro cargo",
+      ] },
+      { t: "h2", v: "Na contratação" },
+      { t: "ul", v: [
+        "Faça o ASO admissional antes de o trabalhador iniciar as atividades",
+        "Entregue os EPIs necessários e registre a entrega",
+        "Faça os treinamentos de integração e os exigidos pela função",
+      ] },
+      { t: "h2", v: "No primeiro mês" },
+      { t: "ul", v: [
+        "Tenha o PGR com inventário de riscos e plano de ação",
+        "Tenha o PCMSO com a lista de exames por função",
+        "Confira os eventos de SST no eSocial, como o S-2220 e o S-2240",
+      ] },
+      { t: "h2", v: "Do segundo ao terceiro mês" },
+      { t: "ul", v: [
+        "Organize um arquivo único com ASO, certificados e fichas de EPI",
+        "Marque no calendário os vencimentos de exames e treinamentos",
+        "Revise o PGR se houver mudança de função, máquina ou local",
+      ] },
+      { t: "p", v: "A NR-1 traz tratamento diferenciado para MEI, microempresas e empresas de pequeno porte em situações específicas. O enquadramento depende do grau de risco da atividade e deve ser confirmado antes de abrir mão de qualquer documento." },
+      { t: "cta", v: "O Venge Essencial reúne o básico de SST para pequenas empresas por R$ 59,90. Veja o que está incluído.", label: "Conhecer o Venge Essencial", to: "/venge-essencial" },
+    ],
+    faq: [
+      { q: "Preciso de PGR se tenho um único funcionário?", a: "Em regra, empresas com empregados precisam gerenciar riscos. A NR-1 prevê tratamento diferenciado para MEI, ME e EPP em situações específicas; confirme o seu enquadramento." },
+      { q: "O ASO admissional pode ser feito depois que o funcionário começa?", a: "Não. O exame admissional deve ser feito antes de o trabalhador assumir suas atividades." },
+      { q: "Quem faz o PCMSO?", a: "O PCMSO é coordenado por médico do trabalho, a partir dos riscos identificados no PGR." },
+    ],
+  },
 ];
 
 export const getPost = (slug: string) => POSTS.find((p) => p.slug === slug);

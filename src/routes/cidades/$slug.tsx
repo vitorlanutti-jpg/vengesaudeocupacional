@@ -2,6 +2,7 @@ import { Link, createFileRoute, notFound } from "@tanstack/react-router";
 import { PageHero, SiteLayout } from "@/site/Layout";
 import { CITIES, CITY_SERVICES, getCity } from "@/site/cities";
 import { PHONE_DISPLAY, SERVICES, SITE_URL, waLink } from "@/site/content";
+import { SEGMENTS } from "@/site/segments";
 import { breadcrumb, pageHead } from "@/site/seo";
 
 export const Route = createFileRoute("/cidades/$slug")({
@@ -76,6 +77,20 @@ function CityPage() {
                   </li>
                 ))}
               </ul>
+            </div>
+            <div className="blk">
+              <h2>Como é o atendimento em {c.name}</h2>
+              <p>{c.angle}</p>
+              <p>
+                Segmentos que atendemos:{" "}
+                {SEGMENTS.map((sg, i) => (
+                  <span key={sg.slug}>
+                    {i > 0 ? ", " : ""}
+                    <Link to="/segmentos/$slug" params={{ slug: sg.slug }}>{sg.name}</Link>
+                  </span>
+                ))}
+                .
+              </p>
             </div>
             <div className="blk">
               <h2>Quem precisa</h2>

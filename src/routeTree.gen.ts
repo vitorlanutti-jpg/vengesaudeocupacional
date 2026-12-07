@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as ContadoresRouteImport } from './routes/contadores'
 import { Route as ContatoRouteImport } from './routes/contato'
+import { Route as FaqRouteImport } from './routes/faq'
 import { Route as PrivacidadeRouteImport } from './routes/privacidade'
 import { Route as SobreRouteImport } from './routes/sobre'
 import { Route as VengeEssencialRouteImport } from './routes/venge-essencial'
@@ -19,6 +20,8 @@ import { Route as BlogIndexRouteImport } from './routes/blog/index'
 import { Route as BlogSlugRouteImport } from './routes/blog/$slug'
 import { Route as CidadesIndexRouteImport } from './routes/cidades/index'
 import { Route as CidadesSlugRouteImport } from './routes/cidades/$slug'
+import { Route as SegmentosIndexRouteImport } from './routes/segmentos/index'
+import { Route as SegmentosSlugRouteImport } from './routes/segmentos/$slug'
 import { Route as ServicosIndexRouteImport } from './routes/servicos/index'
 import { Route as ServicosSlugRouteImport } from './routes/servicos/$slug'
 
@@ -35,6 +38,11 @@ const ContadoresRoute = ContadoresRouteImport.update({
 const ContatoRoute = ContatoRouteImport.update({
   id: '/contato',
   path: '/contato',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FaqRoute = FaqRouteImport.update({
+  id: '/faq',
+  path: '/faq',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PrivacidadeRoute = PrivacidadeRouteImport.update({
@@ -72,6 +80,16 @@ const CidadesSlugRoute = CidadesSlugRouteImport.update({
   path: '/cidades/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SegmentosIndexRoute = SegmentosIndexRouteImport.update({
+  id: '/segmentos/',
+  path: '/segmentos/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SegmentosSlugRoute = SegmentosSlugRouteImport.update({
+  id: '/segmentos/$slug',
+  path: '/segmentos/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ServicosIndexRoute = ServicosIndexRouteImport.update({
   id: '/servicos/',
   path: '/servicos/',
@@ -87,28 +105,34 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/contadores': typeof ContadoresRoute
   '/contato': typeof ContatoRoute
+  '/faq': typeof FaqRoute
   '/privacidade': typeof PrivacidadeRoute
   '/sobre': typeof SobreRoute
   '/venge-essencial': typeof VengeEssencialRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/cidades/$slug': typeof CidadesSlugRoute
+  '/segmentos/$slug': typeof SegmentosSlugRoute
   '/servicos/$slug': typeof ServicosSlugRoute
   '/blog/': typeof BlogIndexRoute
   '/cidades/': typeof CidadesIndexRoute
+  '/segmentos/': typeof SegmentosIndexRoute
   '/servicos/': typeof ServicosIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/contadores': typeof ContadoresRoute
   '/contato': typeof ContatoRoute
+  '/faq': typeof FaqRoute
   '/privacidade': typeof PrivacidadeRoute
   '/sobre': typeof SobreRoute
   '/venge-essencial': typeof VengeEssencialRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/cidades/$slug': typeof CidadesSlugRoute
+  '/segmentos/$slug': typeof SegmentosSlugRoute
   '/servicos/$slug': typeof ServicosSlugRoute
   '/blog': typeof BlogIndexRoute
   '/cidades': typeof CidadesIndexRoute
+  '/segmentos': typeof SegmentosIndexRoute
   '/servicos': typeof ServicosIndexRoute
 }
 export interface FileRoutesById {
@@ -116,14 +140,17 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/contadores': typeof ContadoresRoute
   '/contato': typeof ContatoRoute
+  '/faq': typeof FaqRoute
   '/privacidade': typeof PrivacidadeRoute
   '/sobre': typeof SobreRoute
   '/venge-essencial': typeof VengeEssencialRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/cidades/$slug': typeof CidadesSlugRoute
+  '/segmentos/$slug': typeof SegmentosSlugRoute
   '/servicos/$slug': typeof ServicosSlugRoute
   '/blog/': typeof BlogIndexRoute
   '/cidades/': typeof CidadesIndexRoute
+  '/segmentos/': typeof SegmentosIndexRoute
   '/servicos/': typeof ServicosIndexRoute
 }
 export interface FileRouteTypes {
@@ -132,42 +159,51 @@ export interface FileRouteTypes {
     | '/'
     | '/contadores'
     | '/contato'
+    | '/faq'
     | '/privacidade'
     | '/sobre'
     | '/venge-essencial'
     | '/blog/$slug'
     | '/cidades/$slug'
+    | '/segmentos/$slug'
     | '/servicos/$slug'
     | '/blog/'
     | '/cidades/'
+    | '/segmentos/'
     | '/servicos/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/contadores'
     | '/contato'
+    | '/faq'
     | '/privacidade'
     | '/sobre'
     | '/venge-essencial'
     | '/blog/$slug'
     | '/cidades/$slug'
+    | '/segmentos/$slug'
     | '/servicos/$slug'
     | '/blog'
     | '/cidades'
+    | '/segmentos'
     | '/servicos'
   id:
     | '__root__'
     | '/'
     | '/contadores'
     | '/contato'
+    | '/faq'
     | '/privacidade'
     | '/sobre'
     | '/venge-essencial'
     | '/blog/$slug'
     | '/cidades/$slug'
+    | '/segmentos/$slug'
     | '/servicos/$slug'
     | '/blog/'
     | '/cidades/'
+    | '/segmentos/'
     | '/servicos/'
   fileRoutesById: FileRoutesById
 }
@@ -175,14 +211,17 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   ContadoresRoute: typeof ContadoresRoute
   ContatoRoute: typeof ContatoRoute
+  FaqRoute: typeof FaqRoute
   PrivacidadeRoute: typeof PrivacidadeRoute
   SobreRoute: typeof SobreRoute
   VengeEssencialRoute: typeof VengeEssencialRoute
   BlogSlugRoute: typeof BlogSlugRoute
   CidadesSlugRoute: typeof CidadesSlugRoute
+  SegmentosSlugRoute: typeof SegmentosSlugRoute
   ServicosSlugRoute: typeof ServicosSlugRoute
   BlogIndexRoute: typeof BlogIndexRoute
   CidadesIndexRoute: typeof CidadesIndexRoute
+  SegmentosIndexRoute: typeof SegmentosIndexRoute
   ServicosIndexRoute: typeof ServicosIndexRoute
 }
 
@@ -207,6 +246,13 @@ declare module '@tanstack/react-router' {
       path: '/contato'
       fullPath: '/contato'
       preLoaderRoute: typeof ContatoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/faq': {
+      id: '/faq'
+      path: '/faq'
+      fullPath: '/faq'
+      preLoaderRoute: typeof FaqRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/privacidade': {
@@ -258,6 +304,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CidadesSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/segmentos/': {
+      id: '/segmentos/'
+      path: '/segmentos'
+      fullPath: '/segmentos/'
+      preLoaderRoute: typeof SegmentosIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/segmentos/$slug': {
+      id: '/segmentos/$slug'
+      path: '/segmentos/$slug'
+      fullPath: '/segmentos/$slug'
+      preLoaderRoute: typeof SegmentosSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/servicos/': {
       id: '/servicos/'
       path: '/servicos'
@@ -279,14 +339,17 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   ContadoresRoute: ContadoresRoute,
   ContatoRoute: ContatoRoute,
+  FaqRoute: FaqRoute,
   PrivacidadeRoute: PrivacidadeRoute,
   SobreRoute: SobreRoute,
   VengeEssencialRoute: VengeEssencialRoute,
   BlogSlugRoute: BlogSlugRoute,
   CidadesSlugRoute: CidadesSlugRoute,
+  SegmentosSlugRoute: SegmentosSlugRoute,
   ServicosSlugRoute: ServicosSlugRoute,
   BlogIndexRoute: BlogIndexRoute,
   CidadesIndexRoute: CidadesIndexRoute,
+  SegmentosIndexRoute: SegmentosIndexRoute,
   ServicosIndexRoute: ServicosIndexRoute,
 }
 export const routeTree = rootRouteImport

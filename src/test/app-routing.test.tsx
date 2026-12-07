@@ -26,6 +26,9 @@ describe("App routing", () => {
     "/privacidade",
     "/blog",
     "/cidades",
+    "/segmentos",
+    "/segmentos/industria",
+    "/faq",
     "/cidades/dracena",
     "/blog/aso-admissional-periodico-e-demissional-diferencas-prazos-e-quem-paga",
   ])("matches a page for %s", (path) => {

@@ -1,14 +1,14 @@
-export type City = { slug: string; name: string; hub?: boolean };
+export type City = { slug: string; name: string; hub?: boolean; angle: string };
 
 export const CITIES: City[] = [
-  { slug: "presidente-prudente", name: "Presidente Prudente", hub: true },
-  { slug: "pirapozinho", name: "Pirapozinho" },
-  { slug: "regente-feijo", name: "Regente Feijó" },
-  { slug: "martinopolis", name: "Martinópolis" },
-  { slug: "rancharia", name: "Rancharia" },
-  { slug: "dracena", name: "Dracena" },
-  { slug: "adamantina", name: "Adamantina" },
-  { slug: "osvaldo-cruz", name: "Osvaldo Cruz" },
+  { slug: "presidente-prudente", name: "Presidente Prudente", hub: true, angle: "Presidente Prudente é a sede da Venge e o ponto de partida do atendimento no Oeste Paulista. É daqui que saem os programas, laudos, exames e treinamentos para empresas da cidade e da região." },
+  { slug: "pirapozinho", name: "Pirapozinho", angle: "Em Pirapozinho o atendimento é próximo: a equipe se desloca para exames in company e treinamentos na empresa, sem que o trabalhador precise parar a operação para ir longe." },
+  { slug: "regente-feijo", name: "Regente Feijó", angle: "Em Regente Feijó o atendimento é próximo: a equipe se desloca para exames in company e treinamentos na empresa, sem que o trabalhador precise parar a operação para ir longe." },
+  { slug: "martinopolis", name: "Martinópolis", angle: "Em Martinópolis o atendimento é próximo: a equipe se desloca para exames in company e treinamentos na empresa, sem que o trabalhador precise parar a operação para ir longe." },
+  { slug: "rancharia", name: "Rancharia", angle: "Rancharia fica na rota da indústria, do agro e dos transportes do Oeste Paulista. A Venge atende esses segmentos com PGR, laudos, exames e treinamentos conforme a atividade." },
+  { slug: "dracena", name: "Dracena", angle: "Dracena fica na rota da indústria, do agro e dos transportes do Oeste Paulista. A Venge atende esses segmentos com PGR, laudos, exames e treinamentos conforme a atividade." },
+  { slug: "adamantina", name: "Adamantina", angle: "Adamantina faz parte da expansão da Venge no Oeste Paulista. O atendimento é feito com agenda programada na região, o que permite organizar exames e treinamentos de várias empresas na mesma visita." },
+  { slug: "osvaldo-cruz", name: "Osvaldo Cruz", angle: "Osvaldo Cruz faz parte da expansão da Venge no Oeste Paulista. O atendimento é feito com agenda programada na região, o que permite organizar exames e treinamentos de várias empresas na mesma visita." },
 ];
 
 export const getCity = (slug: string) => CITIES.find((c) => c.slug === slug);
