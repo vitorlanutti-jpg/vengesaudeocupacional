@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as ChecklistRouteImport } from './routes/checklist'
 import { Route as ContadoresRouteImport } from './routes/contadores'
 import { Route as ContatoRouteImport } from './routes/contato'
+import { Route as DiagnosticoRouteImport } from './routes/diagnostico'
 import { Route as DiagnosticoGratuitoRouteImport } from './routes/diagnostico-gratuito'
 import { Route as FaqRouteImport } from './routes/faq'
 import { Route as Guia2027RouteImport } from './routes/guia-2027'
@@ -49,6 +50,11 @@ const ContadoresRoute = ContadoresRouteImport.update({
 const ContatoRoute = ContatoRouteImport.update({
   id: '/contato',
   path: '/contato',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DiagnosticoRoute = DiagnosticoRouteImport.update({
+  id: '/diagnostico',
+  path: '/diagnostico',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DiagnosticoGratuitoRoute = DiagnosticoGratuitoRouteImport.update({
@@ -142,6 +148,7 @@ export interface FileRoutesByFullPath {
   '/checklist': typeof ChecklistRoute
   '/contadores': typeof ContadoresRoute
   '/contato': typeof ContatoRoute
+  '/diagnostico': typeof DiagnosticoRoute
   '/diagnostico-gratuito': typeof DiagnosticoGratuitoRoute
   '/faq': typeof FaqRoute
   '/guia-2027': typeof Guia2027Route
@@ -165,6 +172,7 @@ export interface FileRoutesByTo {
   '/checklist': typeof ChecklistRoute
   '/contadores': typeof ContadoresRoute
   '/contato': typeof ContatoRoute
+  '/diagnostico': typeof DiagnosticoRoute
   '/diagnostico-gratuito': typeof DiagnosticoGratuitoRoute
   '/faq': typeof FaqRoute
   '/guia-2027': typeof Guia2027Route
@@ -189,6 +197,7 @@ export interface FileRoutesById {
   '/checklist': typeof ChecklistRoute
   '/contadores': typeof ContadoresRoute
   '/contato': typeof ContatoRoute
+  '/diagnostico': typeof DiagnosticoRoute
   '/diagnostico-gratuito': typeof DiagnosticoGratuitoRoute
   '/faq': typeof FaqRoute
   '/guia-2027': typeof Guia2027Route
@@ -214,6 +223,7 @@ export interface FileRouteTypes {
     | '/checklist'
     | '/contadores'
     | '/contato'
+    | '/diagnostico'
     | '/diagnostico-gratuito'
     | '/faq'
     | '/guia-2027'
@@ -237,6 +247,7 @@ export interface FileRouteTypes {
     | '/checklist'
     | '/contadores'
     | '/contato'
+    | '/diagnostico'
     | '/diagnostico-gratuito'
     | '/faq'
     | '/guia-2027'
@@ -260,6 +271,7 @@ export interface FileRouteTypes {
     | '/checklist'
     | '/contadores'
     | '/contato'
+    | '/diagnostico'
     | '/diagnostico-gratuito'
     | '/faq'
     | '/guia-2027'
@@ -284,6 +296,7 @@ export interface RootRouteChildren {
   ChecklistRoute: typeof ChecklistRoute
   ContadoresRoute: typeof ContadoresRoute
   ContatoRoute: typeof ContatoRoute
+  DiagnosticoRoute: typeof DiagnosticoRoute
   DiagnosticoGratuitoRoute: typeof DiagnosticoGratuitoRoute
   FaqRoute: typeof FaqRoute
   Guia2027Route: typeof Guia2027Route
@@ -331,6 +344,13 @@ declare module '@tanstack/react-router' {
       path: '/contato'
       fullPath: '/contato'
       preLoaderRoute: typeof ContatoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/diagnostico': {
+      id: '/diagnostico'
+      path: '/diagnostico'
+      fullPath: '/diagnostico'
+      preLoaderRoute: typeof DiagnosticoRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/diagnostico-gratuito': {
@@ -460,6 +480,7 @@ const rootRouteChildren: RootRouteChildren = {
   ChecklistRoute: ChecklistRoute,
   ContadoresRoute: ContadoresRoute,
   ContatoRoute: ContatoRoute,
+  DiagnosticoRoute: DiagnosticoRoute,
   DiagnosticoGratuitoRoute: DiagnosticoGratuitoRoute,
   FaqRoute: FaqRoute,
   Guia2027Route: Guia2027Route,

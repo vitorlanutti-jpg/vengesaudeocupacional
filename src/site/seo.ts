@@ -23,6 +23,10 @@ export const orgLd = {
     addressRegion: ADDRESS.region,
     addressCountry: ADDRESS.country,
   },
+  openingHoursSpecification: [
+    { "@type": "OpeningHoursSpecification", dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], opens: "07:00", closes: "18:00" },
+    { "@type": "OpeningHoursSpecification", dayOfWeek: "Saturday", opens: "07:00", closes: "12:00" },
+  ],
   sameAs: [INSTAGRAM],
 };
 

@@ -49,7 +49,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
                 {n.label}
               </Link>
             ))}
-            <Link className="btn btn-lim" to="/contato">
+            <Link className="btn btn-lim" to="/diagnostico-gratuito">
               Diagnóstico grátis
             </Link>
           </nav>
@@ -63,7 +63,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
             <p style={{ marginTop: 14, maxWidth: 340 }}>
               {ADDRESS_LINE}
               <br />
-              Atendimento em horário comercial
+              Seg a sex, 07h às 18h · Sáb, 07h às 12h
             </p>
           </div>
           <div className="fcol">

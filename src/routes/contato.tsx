@@ -26,7 +26,7 @@ export const Route = createFileRoute("/contato")({
             <div className="kicker">Fale com a Venge</div>
             <p><b>WhatsApp e telefone:</b> <a href={`tel:${PHONE_TEL}`}>{PHONE_DISPLAY}</a></p>
             <p><b>Endereço:</b> {ADDRESS_LINE}</p>
-            <p><b>Atendimento:</b> horário comercial. Respostas pelo WhatsApp, no mesmo dia útil na maioria dos casos.</p>
+            <p><b>Atendimento:</b> segunda a sexta, das 07h às 18h; sábado, das 07h às 12h; domingo, fechado.</p>
             <p><b>Região atendida:</b> Presidente Prudente e todo o Oeste Paulista</p>
             <p>
               <b>Instagram:</b>{" "}
