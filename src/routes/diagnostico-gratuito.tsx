@@ -6,7 +6,7 @@ import { breadcrumb, pageHead } from "@/site/seo";
 const STEPS = [
   ["01", "Você conta o básico", "Nome, empresa, número de funcionários e a sua maior dor, em menos de um minuto."],
   ["02", "A conversa abre no WhatsApp", "A mensagem já vai pronta, com as suas informações e a página de origem."],
-  ["03", "A Venge aponta o que falta", "Você recebe o que está pendente em PGR, PCMSO, exames, treinamentos e eSocial SST."],
+  ["03", "A Venge aponta o que falta", "Retorno em até 24 horas, com o que está pendente em PGR, PCMSO, exames, treinamentos e eSocial SST."],
 ];
 
 export const Route = createFileRoute("/diagnostico-gratuito")({

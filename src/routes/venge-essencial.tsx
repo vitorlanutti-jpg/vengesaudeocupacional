@@ -1,6 +1,6 @@
 import { Link, createFileRoute } from "@tanstack/react-router";
 import { PageHero, SiteLayout } from "@/site/Layout";
-import { waLink } from "@/site/content";
+import { CHECKOUT_URL, RESPONSE_TIME, waLink } from "@/site/content";
 import { breadcrumb, pageHead } from "@/site/seo";
 
 const INCLUDES = [
@@ -30,7 +30,7 @@ const FAQ = [
   ["Posso cancelar quando quiser?", "Sim. A assinatura é mensal e pode ser cancelada a qualquer momento."],
   ["Para quem é o Essencial?", "Para MEI, microempresas e pequenas empresas que querem uma rotina de SST organizada, com custo previsível."],
   ["Qual a diferença entre o Essencial e os serviços completos?", "O Essencial organiza a rotina, avisa prazos e tira dúvidas por R$ 59,90 ao mês. Os documentos exigidos por lei, os exames e os treinamentos são contratados à parte, por orçamento."],
-  ["Como assino e pago?", "Por enquanto, a contratação é feita pelo WhatsApp. Chame a equipe e combinamos a forma de pagamento."],
+  ["Como assino e pago?", CHECKOUT_URL.length > 0 ? "A contratação é online, pelo botão de assinatura desta página." : "Por enquanto, a contratação é feita pelo WhatsApp. Chame a equipe e combinamos a forma de pagamento."],
 ];
 
 export const Route = createFileRoute("/venge-essencial")({
@@ -53,6 +53,9 @@ export const Route = createFileRoute("/venge-essencial")({
 
 function Page() {
   const wa = waLink("Olá! Quero assinar o Venge Essencial (página /venge-essencial).");
+  // Com CHECKOUT_URL preenchido (content.ts), os botões levam ao pagamento online; vazio, seguem pelo WhatsApp.
+  const checkout = CHECKOUT_URL.length > 0;
+  const href = checkout ? CHECKOUT_URL : wa;
   return (
     <SiteLayout>
       <PageHero
@@ -60,8 +63,8 @@ function Page() {
         h1="Venge Essencial: consultoria preventiva no seu bolso"
         lead="Para MEI, micro e pequenas empresas que querem a rotina de SST organizada, com prazos sob controle e dúvidas respondidas, por menos de R$ 2 por dia."
       >
-        <a className="btn btn-lim" href={wa} target="_blank" rel="noopener">
-          Quero assinar o Essencial →
+        <a className="btn btn-lim" href={href} target="_blank" rel="noopener">
+          {checkout ? "Assinar o Essencial →" : "Quero assinar o Essencial →"}
         </a>
       </PageHero>
       <section className="pg">
@@ -121,8 +124,9 @@ function Page() {
               R$ 59,90<small style={{ fontSize: 18, fontWeight: 500, opacity: 0.7 }}> /mês</small>
             </div>
             <p>Menos de R$ 2 por dia. Cancele quando quiser.</p>
-            <a className="btn btn-lim" href={wa} target="_blank" rel="noopener">
-              Começar agora
+            {!checkout && <p style={{ fontSize: 14, opacity: 0.8 }}>Contratação pelo WhatsApp, com retorno em até {RESPONSE_TIME}.</p>}
+            <a className="btn btn-lim" href={href} target="_blank" rel="noopener">
+              {checkout ? "Assinar agora" : "Começar agora"}
             </a>
             <Link className="btn btn-out" to="/contato">
               Falar com um consultor

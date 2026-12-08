@@ -5,6 +5,23 @@ export const SITE_URL = "https://vengesaudeocupacional.lovable.app";
 export const BRAND = "Venge Saúde Ocupacional";
 export const PHONE_DISPLAY = "(18) 99188-3701";
 export const PHONE_TEL = "+5518991883701";
+export const RESPONSE_TIME = "24 horas";
+export const GOOGLE_REVIEWS = {
+  rating: "5,0",
+  count: 12,
+  url: "https://share.google/Ad2qCyakQR4dAlp7v",
+};
+// Checkout online do Essencial: preencher com o link de pagamento quando existir (vazio = contratação pelo WhatsApp)
+export const CHECKOUT_URL = "";
+export const CLIENTES: Array<{ nome: string; src: string; bg: string }> = [
+  { nome: "Sitolino Embalagens", src: "/clientes/sitolino-embalagens.png", bg: "#fff" },
+  { nome: "Dr. Embalagem", src: "/clientes/dr-embalagem.png", bg: "#fff" },
+  { nome: "Gasparim Sementes e Nutrição Animal", src: "/clientes/gasparim.png", bg: "#123047" },
+  { nome: "Parcelamos Tudo", src: "/clientes/parcelamos-tudo.png", bg: "#fff" },
+  { nome: "Colégio Atlas", src: "/clientes/colegio-atlas.png", bg: "#fff" },
+  { nome: "Dra. Bia", src: "/clientes/dra-bia.png", bg: "#fff" },
+  { nome: "Feba Uniformes", src: "/clientes/cliente-uniformes.png", bg: "#123047" },
+];
 export const WA_NUMBER = "5518991883701";
 export const INSTAGRAM = "https://instagram.com/vengesaudeocupacional";
 export const ADDRESS = {

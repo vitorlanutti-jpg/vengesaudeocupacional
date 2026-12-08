@@ -3,6 +3,7 @@ import imgBruno from "../../socio-bruno.jpg";
 import imgVitor from "../../socio-vitor.jpg";
 import imgLincoln from "../../socio-lincoln.jpg";
 import { PageHero, SiteLayout } from "@/site/Layout";
+import { CLIENTES, GOOGLE_REVIEWS } from "@/site/content";
 import { breadcrumb, pageHead } from "@/site/seo";
 
 const TEAM = [
@@ -43,6 +44,21 @@ export const Route = createFileRoute("/sobre")({
                 </div>
               </article>
             ))}
+          </div>
+          <div className="blk" style={{ marginTop: 40, textAlign: "center" }}>
+            <h2>Empresas que atendemos</h2>
+            <div style={{ display: "flex", flexWrap: "wrap", gap: 16, justifyContent: "center", marginTop: 16 }}>
+              {CLIENTES.map((c) => (
+                <span key={c.nome} style={{ background: c.bg, borderRadius: 12, width: 150, height: 96, display: "flex", alignItems: "center", justifyContent: "center", overflow: "hidden", border: "1px solid var(--line)" }}>
+                  <img src={c.src} alt={c.nome} loading="lazy" style={{ maxWidth: 130, maxHeight: 80, objectFit: "contain" }} />
+                </span>
+              ))}
+            </div>
+            <p style={{ marginTop: 18 }}>
+              <a href={GOOGLE_REVIEWS.url} target="_blank" rel="noopener">
+                <b>{GOOGLE_REVIEWS.rating} ★★★★★</b> · {GOOGLE_REVIEWS.count} avaliações no Google
+              </a>
+            </p>
           </div>
           <div className="badges" style={{ marginTop: 34 }}>
             <span>Presidente Prudente · SP</span>
