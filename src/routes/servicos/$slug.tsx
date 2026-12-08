@@ -1,6 +1,7 @@
 import { Link, createFileRoute, notFound } from "@tanstack/react-router";
 import { PageHero, SiteLayout } from "@/site/Layout";
 import { SERVICES, getService, waLink, PHONE_DISPLAY } from "@/site/content";
+import { EXAMS } from "@/site/exams";
 import { breadcrumb, pageHead } from "@/site/seo";
 
 export const Route = createFileRoute("/servicos/$slug")({
@@ -52,6 +53,7 @@ function List({ title, items, warn }: { title: string; items: string[]; warn?: b
 function ServicePage() {
   const s = Route.useLoaderData();
   const wa = waLink(`Olá! Quero saber mais sobre ${s.short} (página /servicos/${s.slug}).`);
+  const agenda = waLink(`Olá! Quero agendar ou pedir orçamento de ${s.short} (página /servicos/${s.slug}).`);
   return (
     <SiteLayout>
       <PageHero crumbs={[["Início", "/"], ["Serviços", "/servicos"], [s.short]]} h1={s.h1} lead={s.lead}>
@@ -59,8 +61,8 @@ function ServicePage() {
           <Link className="btn btn-lim" to="/contato">
             Diagnóstico gratuito →
           </Link>
-          <a className="btn btn-out" href={wa} target="_blank" rel="noopener">
-            Falar no WhatsApp
+          <a className="btn btn-out" href={agenda} target="_blank" rel="noopener">
+            Agendar pelo WhatsApp
           </a>
         </div>
       </PageHero>
@@ -76,6 +78,7 @@ function ServicePage() {
             <List title="Quem precisa" items={s.who} />
             <List title="O que está incluído" items={s.includes} />
             <List title="O que você recebe" items={s.deliverables} />
+            <List title="Prazos" items={s.deadlines} />
             <List title="Erros comuns que a fiscalização encontra" items={s.mistakes} warn />
             <div className="blk">
               <h2>Perguntas frequentes</h2>
@@ -96,6 +99,16 @@ function ServicePage() {
             <a className="btn btn-out" href={wa} target="_blank" rel="noopener">
               WhatsApp {PHONE_DISPLAY}
             </a>
+            {s.slug === "pcmso-e-exames-ocupacionais" && (
+              <div className="links">
+                <strong>Exames ocupacionais</strong>
+                {EXAMS.map((e) => (
+                  <Link key={e.slug} to="/exames/$slug" params={{ slug: e.slug }}>
+                    {e.name}
+                  </Link>
+                ))}
+              </div>
+            )}
             <div className="links">
               <strong>Outros serviços</strong>
               {SERVICES.filter((o) => o.slug !== s.slug).map((o) => (

@@ -1,5 +1,6 @@
 import { Link, createFileRoute } from "@tanstack/react-router";
 import { PageHero, SiteLayout } from "@/site/Layout";
+import { ContadorForm } from "@/site/ContadorForm";
 import { waLink } from "@/site/content";
 import { breadcrumb, pageHead } from "@/site/seo";
 
@@ -59,6 +60,10 @@ function Page() {
                 <p>{d}</p>
               </div>
             ))}
+          </div>
+          <h2>Quero ser parceiro</h2>
+          <div className="contact" style={{ margin: "26px 0 40px", maxWidth: 560 }}>
+            <ContadorForm />
           </div>
           <p>
             Condições de parceria sob consulta. Veja também como funciona o{" "}

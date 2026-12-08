@@ -47,6 +47,11 @@ a.card{display:block}
  .fab{display:none}
  body{padding-bottom:52px}
 }
+
+.blk table{border-collapse:collapse;width:100%;font-size:15.5px;background:#fff;border:1px solid var(--line)}
+.blk th,.blk td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
+.blk th{background:var(--pet);color:#fff}
+@media print{header,footer,.fab,.mbar,.noprint{display:none!important}main{padding:0!important}.phero{padding:20px 0!important}}
 `;
 
 export const POST_CSS = `

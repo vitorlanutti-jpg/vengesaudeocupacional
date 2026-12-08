@@ -16,10 +16,20 @@ const NOT = [
   "PGR, PCMSO, LTCAT, LTIP e demais documentos exigidos por lei: a Venge elabora à parte, quando o seu negócio precisar",
   "Exames ocupacionais e treinamentos de NR: contratados separadamente",
 ];
+const COMPARE: Array<[string, string, string]> = [
+  ["Diagnóstico do que se aplica ao negócio", "Incluído", "Incluído"],
+  ["Checklists, ficha de EPI e modelo de ordem de serviço", "Incluído", "Conforme o escopo"],
+  ["Alertas de prazo e aviso de mudança de norma", "Incluído", "Conforme o escopo"],
+  ["Transmissão dos eventos de SST no eSocial", "Incluído", "Conforme o escopo"],
+  ["PGR, PCMSO, LTCAT e LTIP", "Não incluído", "Elaborados por orçamento"],
+  ["Exames ocupacionais e treinamentos de NR", "Não incluído", "Contratados por orçamento"],
+  ["Valor", "R$ 59,90 por mês", "Sob orçamento"],
+];
 const FAQ = [
   ["A Venge Essencial substitui o PGR e o PCMSO?", "Não. Ela organiza a sua rotina, avisa prazos e tira dúvidas. Os documentos exigidos por lei são elaborados à parte, quando o seu negócio precisar."],
   ["Posso cancelar quando quiser?", "Sim. A assinatura é mensal e pode ser cancelada a qualquer momento."],
   ["Para quem é o Essencial?", "Para MEI, microempresas e pequenas empresas que querem uma rotina de SST organizada, com custo previsível."],
+  ["Qual a diferença entre o Essencial e os serviços completos?", "O Essencial organiza a rotina, avisa prazos e tira dúvidas por R$ 59,90 ao mês. Os documentos exigidos por lei, os exames e os treinamentos são contratados à parte, por orçamento."],
   ["Como assino e pago?", "Por enquanto, a contratação é feita pelo WhatsApp. Chame a equipe e combinamos a forma de pagamento."],
 ];
 
@@ -79,6 +89,19 @@ function Page() {
                 </Link>
                 .
               </p>
+            </div>
+            <div className="blk">
+              <h2>Essencial x serviços completos</h2>
+              <table>
+                <thead>
+                  <tr><th></th><th>Essencial</th><th>Serviços completos</th></tr>
+                </thead>
+                <tbody>
+                  {COMPARE.map(([a, b, c]) => (
+                    <tr key={a}><td>{a}</td><td>{b}</td><td>{c}</td></tr>
+                  ))}
+                </tbody>
+              </table>
             </div>
             <div className="blk">
               <h2>Perguntas frequentes</h2>

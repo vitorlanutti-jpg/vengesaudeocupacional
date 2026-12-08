@@ -10,16 +10,22 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ChecklistRouteImport } from './routes/checklist'
 import { Route as ContadoresRouteImport } from './routes/contadores'
 import { Route as ContatoRouteImport } from './routes/contato'
+import { Route as DiagnosticoGratuitoRouteImport } from './routes/diagnostico-gratuito'
 import { Route as FaqRouteImport } from './routes/faq'
+import { Route as Guia2027RouteImport } from './routes/guia-2027'
 import { Route as PrivacidadeRouteImport } from './routes/privacidade'
 import { Route as SobreRouteImport } from './routes/sobre'
+import { Route as TermosRouteImport } from './routes/termos'
 import { Route as VengeEssencialRouteImport } from './routes/venge-essencial'
 import { Route as BlogIndexRouteImport } from './routes/blog/index'
 import { Route as BlogSlugRouteImport } from './routes/blog/$slug'
 import { Route as CidadesIndexRouteImport } from './routes/cidades/index'
 import { Route as CidadesSlugRouteImport } from './routes/cidades/$slug'
+import { Route as ExamesIndexRouteImport } from './routes/exames/index'
+import { Route as ExamesSlugRouteImport } from './routes/exames/$slug'
 import { Route as SegmentosIndexRouteImport } from './routes/segmentos/index'
 import { Route as SegmentosSlugRouteImport } from './routes/segmentos/$slug'
 import { Route as ServicosIndexRouteImport } from './routes/servicos/index'
@@ -28,6 +34,11 @@ import { Route as ServicosSlugRouteImport } from './routes/servicos/$slug'
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ChecklistRoute = ChecklistRouteImport.update({
+  id: '/checklist',
+  path: '/checklist',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ContadoresRoute = ContadoresRouteImport.update({
@@ -40,9 +51,19 @@ const ContatoRoute = ContatoRouteImport.update({
   path: '/contato',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DiagnosticoGratuitoRoute = DiagnosticoGratuitoRouteImport.update({
+  id: '/diagnostico-gratuito',
+  path: '/diagnostico-gratuito',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const FaqRoute = FaqRouteImport.update({
   id: '/faq',
   path: '/faq',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const Guia2027Route = Guia2027RouteImport.update({
+  id: '/guia-2027',
+  path: '/guia-2027',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PrivacidadeRoute = PrivacidadeRouteImport.update({
@@ -53,6 +74,11 @@ const PrivacidadeRoute = PrivacidadeRouteImport.update({
 const SobreRoute = SobreRouteImport.update({
   id: '/sobre',
   path: '/sobre',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TermosRoute = TermosRouteImport.update({
+  id: '/termos',
+  path: '/termos',
   getParentRoute: () => rootRouteImport,
 } as any)
 const VengeEssencialRoute = VengeEssencialRouteImport.update({
@@ -80,6 +106,16 @@ const CidadesSlugRoute = CidadesSlugRouteImport.update({
   path: '/cidades/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ExamesIndexRoute = ExamesIndexRouteImport.update({
+  id: '/exames/',
+  path: '/exames/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ExamesSlugRoute = ExamesSlugRouteImport.update({
+  id: '/exames/$slug',
+  path: '/exames/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SegmentosIndexRoute = SegmentosIndexRouteImport.update({
   id: '/segmentos/',
   path: '/segmentos/',
@@ -103,53 +139,71 @@ const ServicosSlugRoute = ServicosSlugRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/checklist': typeof ChecklistRoute
   '/contadores': typeof ContadoresRoute
   '/contato': typeof ContatoRoute
+  '/diagnostico-gratuito': typeof DiagnosticoGratuitoRoute
   '/faq': typeof FaqRoute
+  '/guia-2027': typeof Guia2027Route
   '/privacidade': typeof PrivacidadeRoute
   '/sobre': typeof SobreRoute
+  '/termos': typeof TermosRoute
   '/venge-essencial': typeof VengeEssencialRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/cidades/$slug': typeof CidadesSlugRoute
+  '/exames/$slug': typeof ExamesSlugRoute
   '/segmentos/$slug': typeof SegmentosSlugRoute
   '/servicos/$slug': typeof ServicosSlugRoute
   '/blog/': typeof BlogIndexRoute
   '/cidades/': typeof CidadesIndexRoute
+  '/exames/': typeof ExamesIndexRoute
   '/segmentos/': typeof SegmentosIndexRoute
   '/servicos/': typeof ServicosIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/checklist': typeof ChecklistRoute
   '/contadores': typeof ContadoresRoute
   '/contato': typeof ContatoRoute
+  '/diagnostico-gratuito': typeof DiagnosticoGratuitoRoute
   '/faq': typeof FaqRoute
+  '/guia-2027': typeof Guia2027Route
   '/privacidade': typeof PrivacidadeRoute
   '/sobre': typeof SobreRoute
+  '/termos': typeof TermosRoute
   '/venge-essencial': typeof VengeEssencialRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/cidades/$slug': typeof CidadesSlugRoute
+  '/exames/$slug': typeof ExamesSlugRoute
   '/segmentos/$slug': typeof SegmentosSlugRoute
   '/servicos/$slug': typeof ServicosSlugRoute
   '/blog': typeof BlogIndexRoute
   '/cidades': typeof CidadesIndexRoute
+  '/exames': typeof ExamesIndexRoute
   '/segmentos': typeof SegmentosIndexRoute
   '/servicos': typeof ServicosIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/checklist': typeof ChecklistRoute
   '/contadores': typeof ContadoresRoute
   '/contato': typeof ContatoRoute
+  '/diagnostico-gratuito': typeof DiagnosticoGratuitoRoute
   '/faq': typeof FaqRoute
+  '/guia-2027': typeof Guia2027Route
   '/privacidade': typeof PrivacidadeRoute
   '/sobre': typeof SobreRoute
+  '/termos': typeof TermosRoute
   '/venge-essencial': typeof VengeEssencialRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/cidades/$slug': typeof CidadesSlugRoute
+  '/exames/$slug': typeof ExamesSlugRoute
   '/segmentos/$slug': typeof SegmentosSlugRoute
   '/servicos/$slug': typeof ServicosSlugRoute
   '/blog/': typeof BlogIndexRoute
   '/cidades/': typeof CidadesIndexRoute
+  '/exames/': typeof ExamesIndexRoute
   '/segmentos/': typeof SegmentosIndexRoute
   '/servicos/': typeof ServicosIndexRoute
 }
@@ -157,70 +211,94 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/checklist'
     | '/contadores'
     | '/contato'
+    | '/diagnostico-gratuito'
     | '/faq'
+    | '/guia-2027'
     | '/privacidade'
     | '/sobre'
+    | '/termos'
     | '/venge-essencial'
     | '/blog/$slug'
     | '/cidades/$slug'
+    | '/exames/$slug'
     | '/segmentos/$slug'
     | '/servicos/$slug'
     | '/blog/'
     | '/cidades/'
+    | '/exames/'
     | '/segmentos/'
     | '/servicos/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/checklist'
     | '/contadores'
     | '/contato'
+    | '/diagnostico-gratuito'
     | '/faq'
+    | '/guia-2027'
     | '/privacidade'
     | '/sobre'
+    | '/termos'
     | '/venge-essencial'
     | '/blog/$slug'
     | '/cidades/$slug'
+    | '/exames/$slug'
     | '/segmentos/$slug'
     | '/servicos/$slug'
     | '/blog'
     | '/cidades'
+    | '/exames'
     | '/segmentos'
     | '/servicos'
   id:
     | '__root__'
     | '/'
+    | '/checklist'
     | '/contadores'
     | '/contato'
+    | '/diagnostico-gratuito'
     | '/faq'
+    | '/guia-2027'
     | '/privacidade'
     | '/sobre'
+    | '/termos'
     | '/venge-essencial'
     | '/blog/$slug'
     | '/cidades/$slug'
+    | '/exames/$slug'
     | '/segmentos/$slug'
     | '/servicos/$slug'
     | '/blog/'
     | '/cidades/'
+    | '/exames/'
     | '/segmentos/'
     | '/servicos/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  ChecklistRoute: typeof ChecklistRoute
   ContadoresRoute: typeof ContadoresRoute
   ContatoRoute: typeof ContatoRoute
+  DiagnosticoGratuitoRoute: typeof DiagnosticoGratuitoRoute
   FaqRoute: typeof FaqRoute
+  Guia2027Route: typeof Guia2027Route
   PrivacidadeRoute: typeof PrivacidadeRoute
   SobreRoute: typeof SobreRoute
+  TermosRoute: typeof TermosRoute
   VengeEssencialRoute: typeof VengeEssencialRoute
   BlogSlugRoute: typeof BlogSlugRoute
   CidadesSlugRoute: typeof CidadesSlugRoute
+  ExamesSlugRoute: typeof ExamesSlugRoute
   SegmentosSlugRoute: typeof SegmentosSlugRoute
   ServicosSlugRoute: typeof ServicosSlugRoute
   BlogIndexRoute: typeof BlogIndexRoute
   CidadesIndexRoute: typeof CidadesIndexRoute
+  ExamesIndexRoute: typeof ExamesIndexRoute
   SegmentosIndexRoute: typeof SegmentosIndexRoute
   ServicosIndexRoute: typeof ServicosIndexRoute
 }
@@ -232,6 +310,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/checklist': {
+      id: '/checklist'
+      path: '/checklist'
+      fullPath: '/checklist'
+      preLoaderRoute: typeof ChecklistRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/contadores': {
@@ -248,11 +333,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ContatoRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/diagnostico-gratuito': {
+      id: '/diagnostico-gratuito'
+      path: '/diagnostico-gratuito'
+      fullPath: '/diagnostico-gratuito'
+      preLoaderRoute: typeof DiagnosticoGratuitoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/faq': {
       id: '/faq'
       path: '/faq'
       fullPath: '/faq'
       preLoaderRoute: typeof FaqRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/guia-2027': {
+      id: '/guia-2027'
+      path: '/guia-2027'
+      fullPath: '/guia-2027'
+      preLoaderRoute: typeof Guia2027RouteImport
       parentRoute: typeof rootRouteImport
     }
     '/privacidade': {
@@ -267,6 +366,13 @@ declare module '@tanstack/react-router' {
       path: '/sobre'
       fullPath: '/sobre'
       preLoaderRoute: typeof SobreRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/termos': {
+      id: '/termos'
+      path: '/termos'
+      fullPath: '/termos'
+      preLoaderRoute: typeof TermosRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/venge-essencial': {
@@ -304,6 +410,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CidadesSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/exames/': {
+      id: '/exames/'
+      path: '/exames'
+      fullPath: '/exames/'
+      preLoaderRoute: typeof ExamesIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/exames/$slug': {
+      id: '/exames/$slug'
+      path: '/exames/$slug'
+      fullPath: '/exames/$slug'
+      preLoaderRoute: typeof ExamesSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/segmentos/': {
       id: '/segmentos/'
       path: '/segmentos'
@@ -337,18 +457,24 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  ChecklistRoute: ChecklistRoute,
   ContadoresRoute: ContadoresRoute,
   ContatoRoute: ContatoRoute,
+  DiagnosticoGratuitoRoute: DiagnosticoGratuitoRoute,
   FaqRoute: FaqRoute,
+  Guia2027Route: Guia2027Route,
   PrivacidadeRoute: PrivacidadeRoute,
   SobreRoute: SobreRoute,
+  TermosRoute: TermosRoute,
   VengeEssencialRoute: VengeEssencialRoute,
   BlogSlugRoute: BlogSlugRoute,
   CidadesSlugRoute: CidadesSlugRoute,
+  ExamesSlugRoute: ExamesSlugRoute,
   SegmentosSlugRoute: SegmentosSlugRoute,
   ServicosSlugRoute: ServicosSlugRoute,
   BlogIndexRoute: BlogIndexRoute,
   CidadesIndexRoute: CidadesIndexRoute,
+  ExamesIndexRoute: ExamesIndexRoute,
   SegmentosIndexRoute: SegmentosIndexRoute,
   ServicosIndexRoute: ServicosIndexRoute,
 }

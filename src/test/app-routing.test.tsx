@@ -29,6 +29,12 @@ describe("App routing", () => {
     "/segmentos",
     "/segmentos/industria",
     "/faq",
+    "/diagnostico-gratuito",
+    "/termos",
+    "/checklist",
+    "/guia-2027",
+    "/exames",
+    "/exames/aso",
     "/cidades/dracena",
     "/blog/aso-admissional-periodico-e-demissional-diferencas-prazos-e-quem-paga",
   ])("matches a page for %s", (path) => {

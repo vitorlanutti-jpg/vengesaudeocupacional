@@ -83,6 +83,10 @@ export function SiteLayout({ children }: { children: ReactNode }) {
             <Link to="/cidades">Cidades atendidas</Link>
             <Link to="/segmentos">Segmentos</Link>
             <Link to="/faq">Perguntas frequentes</Link>
+            <Link to="/exames">Exames ocupacionais</Link>
+            <Link to="/checklist">Checklist gratuito</Link>
+            <Link to="/guia-2027">Guia SST 2027</Link>
+            <Link to="/termos">Termos de uso</Link>
             <Link to="/privacidade">Política de privacidade</Link>
             <span suppressHydrationWarning>© {new Date().getFullYear()} {BRAND}</span>
           </div>

@@ -32,6 +32,7 @@ export type Service = {
   who: string[];
   includes: string[];
   deliverables: string[];
+  deadlines: string[];
   mistakes: string[];
   faq: Faq[];
   cta: string;
@@ -67,6 +68,11 @@ export const SERVICES: Service[] = [
       "Inventário de riscos por função e por setor",
       "Plano de ação com responsáveis e prazos",
       "Orientação para a integração com PCMSO e eSocial",
+    ],
+    deadlines: [
+      "O PGR deve refletir a operação real e ser revisto quando houver mudança de processo, máquina, local ou função que altere os riscos",
+      "O plano de ação define prazos e responsáveis para cada medida de controle",
+      "Os dados do PGR sustentam o evento S-2240 do eSocial",
     ],
     mistakes: [
       "Copiar o PGR de outra empresa ou usar um modelo genérico que não descreve a sua operação",
@@ -124,6 +130,12 @@ export const SERVICES: Service[] = [
       "Calendário de vencimentos da empresa",
       "Orientação para o envio do ASO e do evento S-2220",
     ],
+    deadlines: [
+      "Admissional: antes de o trabalhador começar a trabalhar",
+      "Periódico: no intervalo definido pelo PCMSO, em geral a cada ano ou a cada dois anos, conforme os riscos da função",
+      "Demissional: pode ser dispensado se o exame ocupacional mais recente foi feito há menos de 135 dias (grau de risco 1 e 2) ou 90 dias (grau de risco 3 e 4)",
+      "Envio do ASO ao eSocial (S-2220): até o dia 15 do mês seguinte ao do exame",
+    ],
     mistakes: [
       "Admitir sem o exame admissional realizado antes do início das atividades",
       "Deixar vencer o exame periódico por falta de controle",
@@ -178,6 +190,10 @@ export const SERVICES: Service[] = [
       "Conclusão por função e por agente",
       "Subsídio para o PPP e para os eventos de condições ambientais do eSocial",
     ],
+    deadlines: [
+      "Os laudos devem ser atualizados quando mudar o ambiente, o processo ou a exposição dos trabalhadores",
+      "O LTCAT sustenta o PPP e o evento S-2240 do eSocial",
+    ],
     mistakes: [
       "Usar o mesmo laudo por anos sem revisar depois de mudança de layout, processo ou equipamento",
       "Pagar adicional sem laudo que justifique, ou deixar de pagar quando ele é devido",
@@ -231,6 +247,10 @@ export const SERVICES: Service[] = [
       "Certificado individual de cada participante",
       "Conteúdo programático e registro de presença",
       "Relatório da turma, quando solicitado",
+    ],
+    deadlines: [
+      "NR-35: treinamento inicial de no mínimo 8 horas antes de iniciar a atividade em altura e reciclagem a cada 2 anos, também com no mínimo 8 horas",
+      "Demais NRs: carga horária e periodicidade conforme cada norma, informadas no orçamento",
     ],
     mistakes: [
       "Deixar o certificado vencer e manter o trabalhador na atividade",
@@ -287,6 +307,11 @@ export const SERVICES: Service[] = [
       "Relatório de pendências e correções",
       "Calendário de obrigações da empresa",
     ],
+    deadlines: [
+      "S-2210 (acidente de trabalho): até o primeiro dia útil seguinte ao da ocorrência; em caso de morte, a comunicação é imediata",
+      "S-2220 (exames): até o dia 15 do mês seguinte ao do exame",
+      "S-2240 (condições ambientais): até o dia 15 do mês seguinte à admissão ou à alteração dos fatores ambientais",
+    ],
     mistakes: [
       "Enviar o S-2240 sem base em PGR ou LTCAT atualizados",
       "Perder o prazo da CAT, que tem regra própria e curta",
@@ -340,6 +365,10 @@ export const SERVICES: Service[] = [
       "Relatório de análise do FAP e do RAT",
       "Lista de inconsistências e recomendações",
       "Calendário anual de obrigações de SST",
+    ],
+    deadlines: [
+      "O FAP com vigência em 2027 foi disponibilizado em 30 de setembro de 2026 e a contestação ocorreu de 1º a 30 de novembro de 2026",
+      "O prazo do próximo ciclo é definido a cada ano pela portaria; a Venge acompanha o calendário",
     ],
     mistakes: [
       "Não conferir o FAP divulgado a cada ano",
