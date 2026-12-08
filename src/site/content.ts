@@ -13,14 +13,14 @@ export const GOOGLE_REVIEWS = {
 };
 // Checkout online do Essencial: preencher com o link de pagamento quando existir (vazio = contratação pelo WhatsApp)
 export const CHECKOUT_URL = "";
-export const CLIENTES: Array<{ nome: string; src: string; bg: string }> = [
-  { nome: "Sitolino Embalagens", src: "/clientes/sitolino-embalagens.png", bg: "#fff" },
-  { nome: "Dr. Embalagem", src: "/clientes/dr-embalagem.png", bg: "#fff" },
-  { nome: "Gasparim Sementes e Nutrição Animal", src: "/clientes/gasparim.png", bg: "#123047" },
-  { nome: "Parcelamos Tudo", src: "/clientes/parcelamos-tudo.png", bg: "#fff" },
-  { nome: "Colégio Atlas", src: "/clientes/colegio-atlas.png", bg: "#fff" },
-  { nome: "Dra. Bia", src: "/clientes/dra-bia.png", bg: "#fff" },
-  { nome: "Feba Uniformes", src: "/clientes/cliente-uniformes.png", bg: "#123047" },
+export const CLIENTES: Array<{ nome: string; src: string; mono: string; bg: string }> = [
+  { nome: "Sitolino Embalagens", src: "/clientes/sitolino-embalagens.png", mono: "/clientes/sitolino-embalagens-branco.png", bg: "#fff" },
+  { nome: "Dr. Embalagem", src: "/clientes/dr-embalagem.png", mono: "/clientes/dr-embalagem-branco.png", bg: "#fff" },
+  { nome: "Gasparim Sementes e Nutrição Animal", src: "/clientes/gasparim.png", mono: "/clientes/gasparim-branco.png", bg: "#123047" },
+  { nome: "Parcelamos Tudo", src: "/clientes/parcelamos-tudo.png", mono: "/clientes/parcelamos-tudo-branco.png", bg: "#fff" },
+  { nome: "Colégio Atlas", src: "/clientes/colegio-atlas.png", mono: "/clientes/colegio-atlas-branco.png", bg: "#fff" },
+  { nome: "Dra. Bia", src: "/clientes/dra-bia.png", mono: "/clientes/dra-bia-branco.png", bg: "#fff" },
+  { nome: "Feba Uniformes", src: "/clientes/cliente-uniformes.png", mono: "/clientes/cliente-uniformes-branco.png", bg: "#123047" },
 ];
 export const WA_NUMBER = "5518991883701";
 export const INSTAGRAM = "https://instagram.com/vengesaudeocupacional";
@@ -425,3 +425,38 @@ export const NAV = [
   { to: "/sobre", label: "Sobre" },
   { to: "/contato", label: "Contato" },
 ] as const;
+
+export const NAV_MENU: Array<{ label: string; to: string; items?: Array<{ to: string; label: string }> }> = [
+  {
+    label: "Serviços",
+    to: "/servicos",
+    items: [
+      { to: "/servicos", label: "Todos os serviços" },
+      { to: "/exames", label: "Exames ocupacionais" },
+      { to: "/venge-essencial", label: "Venge Essencial" },
+      { to: "/diagnostico-gratuito", label: "Diagnóstico gratuito" },
+    ],
+  },
+  {
+    label: "Atendimento",
+    to: "/cidades",
+    items: [
+      { to: "/cidades", label: "Cidades atendidas" },
+      { to: "/segmentos", label: "Segmentos" },
+      { to: "/clientes", label: "Empresas atendidas" },
+    ],
+  },
+  {
+    label: "Conteúdo",
+    to: "/blog",
+    items: [
+      { to: "/blog", label: "Blog" },
+      { to: "/faq", label: "Perguntas frequentes" },
+      { to: "/checklist", label: "Checklist gratuito" },
+      { to: "/guia-2027", label: "Guia SST 2027" },
+    ],
+  },
+  { label: "Contadores", to: "/contadores" },
+  { label: "Sobre", to: "/sobre" },
+  { label: "Contato", to: "/contato" },
+];
