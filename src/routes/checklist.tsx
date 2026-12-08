@@ -78,7 +78,7 @@ function Page() {
           <div className="blk">
             <h2>1. Qual o ramo da empresa?</h2>
             {RAMOS.map((o) => (
-              <label key={o} style={{ display: "block", margin: "6px 0" }}>
+              <label key={o} className="ck">
                 <input type="radio" name="ramo" checked={ramo === o} onChange={() => { setRamo(o); setDone(false); }} /> {o}
               </label>
             ))}
@@ -86,7 +86,7 @@ function Page() {
           <div className="blk">
             <h2>2. Quantos empregados?</h2>
             {PORTES.map((o) => (
-              <label key={o} style={{ display: "block", margin: "6px 0" }}>
+              <label key={o} className="ck">
                 <input type="radio" name="porte" checked={porte === o} onChange={() => { setPorte(o); setDone(false); }} /> {o}
               </label>
             ))}
@@ -94,7 +94,7 @@ function Page() {
           <div className="blk">
             <h2>3. O que existe na operação? (marque os que se aplicam)</h2>
             {RISCOS.map(([k, label]) => (
-              <label key={k} style={{ display: "block", margin: "6px 0" }}>
+              <label key={k} className="ck">
                 <input type="checkbox" checked={riscos.includes(k)} onChange={() => { toggle(k); setDone(false); }} /> {label}
               </label>
             ))}

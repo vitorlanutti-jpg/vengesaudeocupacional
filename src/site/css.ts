@@ -75,9 +75,9 @@ export const POST_CSS = `
 
 .brasil{padding:56px 0}
 .bra{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}
-.scene{width:100%;max-width:420px;min-width:0;margin:0 auto;overflow:hidden}
-.stage{width:100%;max-width:400px;margin:-30px auto -90px}
-@media(max-width:900px){.brasil{padding:44px 0}.bra{grid-template-columns:minmax(0,1fr)}.scene{max-width:320px}.stage{max-width:300px;margin:-20px auto -70px}}
+.scene{width:100%;max-width:440px;min-width:0;margin:0 auto;padding-bottom:30px}
+.stage{width:100%;max-width:400px;margin:-30px auto -40px}
+@media(max-width:900px){.brasil{padding:44px 0}.bra{grid-template-columns:minmax(0,1fr)}.scene{max-width:340px;padding-bottom:20px}.stage{max-width:300px;margin:-20px auto -30px}}
 /* menu com grupos */
 .nav nav .dd{position:relative}
 .nav nav .dd>button{background:none;border:0;color:var(--cre);font:inherit;font-size:14.5px;font-weight:500;opacity:.85;cursor:pointer;padding:0}
@@ -108,4 +108,10 @@ footer .fcopy{margin-top:22px;padding-top:16px;border-top:1px solid rgba(244,242
 @media(prefers-reduced-motion:reduce){.mqt{animation:none}.mq{overflow-x:auto}}
 .marq .small a{color:var(--cre);opacity:.9}
 .marq .small a:hover{color:var(--lim)}
+
+/* opções do checklist: o estilo global de label (creme, caixa-alta) deixava o texto invisível */
+label.ck{display:flex;align-items:center;gap:12px;margin:8px 0;padding:13px 16px;background:#fff;border:1px solid var(--line);border-radius:12px;color:var(--ink);font-size:16px;font-weight:500;letter-spacing:0;text-transform:none;cursor:pointer;transition:border-color .15s,background .15s}
+label.ck:hover{border-color:var(--oli)}
+label.ck input{width:auto;min-width:0;margin:0;padding:0;flex:none;accent-color:var(--pet);transform:scale(1.2)}
+label.ck:has(input:checked){border-color:var(--pet);background:#eef3d0}
 `;
