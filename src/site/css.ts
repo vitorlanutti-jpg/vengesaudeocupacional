@@ -114,4 +114,8 @@ label.ck{display:flex;align-items:center;gap:12px;margin:8px 0;padding:13px 16px
 label.ck:hover{border-color:var(--oli)}
 label.ck input{width:auto;min-width:0;margin:0;padding:0;flex:none;accent-color:var(--pet);transform:scale(1.2)}
 label.ck:has(input:checked){border-color:var(--pet);background:#eef3d0}
+
+/* texto miúdo dos formulários (fundo escuro) */
+form .fine{color:rgba(244,242,233,.78);font-size:13.5px;line-height:1.5;margin-top:14px}
+form .fine a{color:var(--lim)}
 `;

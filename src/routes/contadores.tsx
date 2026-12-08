@@ -62,7 +62,7 @@ function Page() {
             ))}
           </div>
           <h2>Quero ser parceiro</h2>
-          <div className="contact" style={{ margin: "26px 0 40px", maxWidth: 560 }}>
+          <div style={{ margin: "26px 0 40px", maxWidth: 560, background: "var(--pet)", borderRadius: 28, padding: 10 }}>
             <ContadorForm />
           </div>
           <p>
