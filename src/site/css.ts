@@ -118,4 +118,10 @@ label.ck:has(input:checked){border-color:var(--pet);background:#eef3d0}
 /* texto miúdo dos formulários (fundo escuro) */
 form .fine{color:rgba(244,242,233,.78);font-size:13.5px;line-height:1.5;margin-top:14px}
 form .fine a{color:var(--lim)}
+
+/* botão secundário e texto miúdo em seções claras */
+.blk .btn-out{color:var(--pet);border-color:var(--pet)}
+.blk .btn-out:hover{background:var(--pet);color:var(--cre)}
+.blk>.fine,.blk p.fine{color:rgba(18,48,71,.7)}
+.blk form .fine{color:rgba(244,242,233,.78)}
 `;

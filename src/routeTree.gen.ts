@@ -26,6 +26,7 @@ import { Route as BlogIndexRouteImport } from './routes/blog/index'
 import { Route as BlogSlugRouteImport } from './routes/blog/$slug'
 import { Route as CidadesIndexRouteImport } from './routes/cidades/index'
 import { Route as CidadesSlugRouteImport } from './routes/cidades/$slug'
+import { Route as EssencialBoasVindasRouteImport } from './routes/essencial/boas-vindas'
 import { Route as ExamesIndexRouteImport } from './routes/exames/index'
 import { Route as ExamesSlugRouteImport } from './routes/exames/$slug'
 import { Route as SegmentosIndexRouteImport } from './routes/segmentos/index'
@@ -118,6 +119,11 @@ const CidadesSlugRoute = CidadesSlugRouteImport.update({
   path: '/cidades/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const EssencialBoasVindasRoute = EssencialBoasVindasRouteImport.update({
+  id: '/essencial/boas-vindas',
+  path: '/essencial/boas-vindas',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ExamesIndexRoute = ExamesIndexRouteImport.update({
   id: '/exames/',
   path: '/exames/',
@@ -165,6 +171,7 @@ export interface FileRoutesByFullPath {
   '/venge-essencial': typeof VengeEssencialRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/cidades/$slug': typeof CidadesSlugRoute
+  '/essencial/boas-vindas': typeof EssencialBoasVindasRoute
   '/exames/$slug': typeof ExamesSlugRoute
   '/segmentos/$slug': typeof SegmentosSlugRoute
   '/servicos/$slug': typeof ServicosSlugRoute
@@ -190,6 +197,7 @@ export interface FileRoutesByTo {
   '/venge-essencial': typeof VengeEssencialRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/cidades/$slug': typeof CidadesSlugRoute
+  '/essencial/boas-vindas': typeof EssencialBoasVindasRoute
   '/exames/$slug': typeof ExamesSlugRoute
   '/segmentos/$slug': typeof SegmentosSlugRoute
   '/servicos/$slug': typeof ServicosSlugRoute
@@ -216,6 +224,7 @@ export interface FileRoutesById {
   '/venge-essencial': typeof VengeEssencialRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/cidades/$slug': typeof CidadesSlugRoute
+  '/essencial/boas-vindas': typeof EssencialBoasVindasRoute
   '/exames/$slug': typeof ExamesSlugRoute
   '/segmentos/$slug': typeof SegmentosSlugRoute
   '/servicos/$slug': typeof ServicosSlugRoute
@@ -243,6 +252,7 @@ export interface FileRouteTypes {
     | '/venge-essencial'
     | '/blog/$slug'
     | '/cidades/$slug'
+    | '/essencial/boas-vindas'
     | '/exames/$slug'
     | '/segmentos/$slug'
     | '/servicos/$slug'
@@ -268,6 +278,7 @@ export interface FileRouteTypes {
     | '/venge-essencial'
     | '/blog/$slug'
     | '/cidades/$slug'
+    | '/essencial/boas-vindas'
     | '/exames/$slug'
     | '/segmentos/$slug'
     | '/servicos/$slug'
@@ -293,6 +304,7 @@ export interface FileRouteTypes {
     | '/venge-essencial'
     | '/blog/$slug'
     | '/cidades/$slug'
+    | '/essencial/boas-vindas'
     | '/exames/$slug'
     | '/segmentos/$slug'
     | '/servicos/$slug'
@@ -319,6 +331,7 @@ export interface RootRouteChildren {
   VengeEssencialRoute: typeof VengeEssencialRoute
   BlogSlugRoute: typeof BlogSlugRoute
   CidadesSlugRoute: typeof CidadesSlugRoute
+  EssencialBoasVindasRoute: typeof EssencialBoasVindasRoute
   ExamesSlugRoute: typeof ExamesSlugRoute
   SegmentosSlugRoute: typeof SegmentosSlugRoute
   ServicosSlugRoute: typeof ServicosSlugRoute
@@ -450,6 +463,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CidadesSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/essencial/boas-vindas': {
+      id: '/essencial/boas-vindas'
+      path: '/essencial/boas-vindas'
+      fullPath: '/essencial/boas-vindas'
+      preLoaderRoute: typeof EssencialBoasVindasRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/exames/': {
       id: '/exames/'
       path: '/exames'
@@ -511,6 +531,7 @@ const rootRouteChildren: RootRouteChildren = {
   VengeEssencialRoute: VengeEssencialRoute,
   BlogSlugRoute: BlogSlugRoute,
   CidadesSlugRoute: CidadesSlugRoute,
+  EssencialBoasVindasRoute: EssencialBoasVindasRoute,
   ExamesSlugRoute: ExamesSlugRoute,
   SegmentosSlugRoute: SegmentosSlugRoute,
   ServicosSlugRoute: ServicosSlugRoute,

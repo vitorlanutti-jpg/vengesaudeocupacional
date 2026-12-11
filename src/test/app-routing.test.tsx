@@ -27,6 +27,7 @@ describe("App routing", () => {
     "/blog",
     "/cidades",
     "/clientes",
+    "/essencial/boas-vindas",
     "/segmentos",
     "/segmentos/industria",
     "/faq",
