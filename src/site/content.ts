@@ -11,7 +11,7 @@ export const GOOGLE_REVIEWS = {
   url: "https://share.google/Ad2qCyakQR4dAlp7v",
 };
 // Checkout online do Essencial: preencher com o link de pagamento quando existir (vazio = contratação pelo WhatsApp)
-export const CHECKOUT_URL = "";
+export const CHECKOUT_URL = "https://pay.cakto.com.br/at4bdj9_1447281";
 export const CLIENTES: Array<{ nome: string; src: string; mono: string; bg: string }> = [
   { nome: "Sitolino Embalagens", src: "/clientes/sitolino-embalagens.png", mono: "/clientes/sitolino-embalagens-branco.png", bg: "#fff" },
   { nome: "Dr. Embalagem", src: "/clientes/dr-embalagem.png", mono: "/clientes/dr-embalagem-branco.png", bg: "#fff" },
