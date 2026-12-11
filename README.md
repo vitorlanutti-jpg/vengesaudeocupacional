@@ -4,7 +4,7 @@ Crie um projeto em branco com uma única página que mostre apenas o texto "Veng
 
 This project was built with [Lovable](https://lovable.dev).
 
-**Live app**: https://vengesaudeocupacional.lovable.app
+**Live app**: https://vengesaudeocupacional.com
 
 ## Build with Lovable
 

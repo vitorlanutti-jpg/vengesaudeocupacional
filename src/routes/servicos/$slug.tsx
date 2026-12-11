@@ -23,7 +23,7 @@ export const Route = createFileRoute("/servicos/$slug")({
           "@type": "Service",
           name: s.h1,
           serviceType: s.short,
-          provider: { "@id": "https://vengesaudeocupacional.lovable.app/#org" },
+          provider: { "@id": "https://vengesaudeocupacional.com/#org" },
           areaServed: "Presidente Prudente e Oeste Paulista",
           description: s.metaDescription,
         },

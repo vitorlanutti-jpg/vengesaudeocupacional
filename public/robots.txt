@@ -13,4 +13,4 @@ Allow: /
 User-agent: *
 Allow: /
 
-Sitemap: https://vengesaudeocupacional.lovable.app/sitemap.xml
+Sitemap: https://vengesaudeocupacional.com/sitemap.xml

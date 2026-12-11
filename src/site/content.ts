@@ -1,7 +1,6 @@
 // Dados centrais do site da Venge. Mudou domínio, telefone ou endereço? Altere só aqui.
-// Pendente: SITE_URL ainda aponta para o endereço do Lovable; trocar quando o domínio próprio estiver ativo
 // (e atualizar também public/sitemap.xml e public/robots.txt).
-export const SITE_URL = "https://vengesaudeocupacional.lovable.app";
+export const SITE_URL = "https://vengesaudeocupacional.com";
 export const BRAND = "Venge Saúde Ocupacional";
 export const PHONE_DISPLAY = "(18) 99188-3701";
 export const PHONE_TEL = "+5518991883701";
