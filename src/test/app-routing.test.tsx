@@ -38,6 +38,12 @@ describe("App routing", () => {
     "/exames",
     "/exames/aso",
     "/cidades/dracena",
+    "/exame-admissional",
+    "/exame-admissional/presidente-prudente",
+    "/exame-admissional/alvares-machado",
+    "/tecnico-em-seguranca-do-trabalho-presidente-prudente",
+    "/epi-presidente-prudente",
+    "/extintor-presidente-prudente",
     "/blog/aso-admissional-periodico-e-demissional-diferencas-prazos-e-quem-paga",
   ])("matches a page for %s", (path) => {
     const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });

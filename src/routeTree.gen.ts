@@ -16,10 +16,13 @@ import { Route as ContadoresRouteImport } from './routes/contadores'
 import { Route as ContatoRouteImport } from './routes/contato'
 import { Route as DiagnosticoRouteImport } from './routes/diagnostico'
 import { Route as DiagnosticoGratuitoRouteImport } from './routes/diagnostico-gratuito'
+import { Route as EpiPresidentePrudenteRouteImport } from './routes/epi-presidente-prudente'
+import { Route as ExtintorPresidentePrudenteRouteImport } from './routes/extintor-presidente-prudente'
 import { Route as FaqRouteImport } from './routes/faq'
 import { Route as Guia2027RouteImport } from './routes/guia-2027'
 import { Route as PrivacidadeRouteImport } from './routes/privacidade'
 import { Route as SobreRouteImport } from './routes/sobre'
+import { Route as TecnicoEmSegurancaDoTrabalhoPresidentePrudenteRouteImport } from './routes/tecnico-em-seguranca-do-trabalho-presidente-prudente'
 import { Route as TermosRouteImport } from './routes/termos'
 import { Route as VengeEssencialRouteImport } from './routes/venge-essencial'
 import { Route as BlogIndexRouteImport } from './routes/blog/index'
@@ -27,6 +30,8 @@ import { Route as BlogSlugRouteImport } from './routes/blog/$slug'
 import { Route as CidadesIndexRouteImport } from './routes/cidades/index'
 import { Route as CidadesSlugRouteImport } from './routes/cidades/$slug'
 import { Route as EssencialBoasVindasRouteImport } from './routes/essencial/boas-vindas'
+import { Route as ExameAdmissionalIndexRouteImport } from './routes/exame-admissional/index'
+import { Route as ExameAdmissionalSlugRouteImport } from './routes/exame-admissional/$slug'
 import { Route as ExamesIndexRouteImport } from './routes/exames/index'
 import { Route as ExamesSlugRouteImport } from './routes/exames/$slug'
 import { Route as SegmentosIndexRouteImport } from './routes/segmentos/index'
@@ -69,6 +74,17 @@ const DiagnosticoGratuitoRoute = DiagnosticoGratuitoRouteImport.update({
   path: '/diagnostico-gratuito',
   getParentRoute: () => rootRouteImport,
 } as any)
+const EpiPresidentePrudenteRoute = EpiPresidentePrudenteRouteImport.update({
+  id: '/epi-presidente-prudente',
+  path: '/epi-presidente-prudente',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ExtintorPresidentePrudenteRoute =
+  ExtintorPresidentePrudenteRouteImport.update({
+    id: '/extintor-presidente-prudente',
+    path: '/extintor-presidente-prudente',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const FaqRoute = FaqRouteImport.update({
   id: '/faq',
   path: '/faq',
@@ -89,6 +105,12 @@ const SobreRoute = SobreRouteImport.update({
   path: '/sobre',
   getParentRoute: () => rootRouteImport,
 } as any)
+const TecnicoEmSegurancaDoTrabalhoPresidentePrudenteRoute =
+  TecnicoEmSegurancaDoTrabalhoPresidentePrudenteRouteImport.update({
+    id: '/tecnico-em-seguranca-do-trabalho-presidente-prudente',
+    path: '/tecnico-em-seguranca-do-trabalho-presidente-prudente',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const TermosRoute = TermosRouteImport.update({
   id: '/termos',
   path: '/termos',
@@ -122,6 +144,16 @@ const CidadesSlugRoute = CidadesSlugRouteImport.update({
 const EssencialBoasVindasRoute = EssencialBoasVindasRouteImport.update({
   id: '/essencial/boas-vindas',
   path: '/essencial/boas-vindas',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ExameAdmissionalIndexRoute = ExameAdmissionalIndexRouteImport.update({
+  id: '/exame-admissional/',
+  path: '/exame-admissional/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ExameAdmissionalSlugRoute = ExameAdmissionalSlugRouteImport.update({
+  id: '/exame-admissional/$slug',
+  path: '/exame-admissional/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ExamesIndexRoute = ExamesIndexRouteImport.update({
@@ -163,20 +195,25 @@ export interface FileRoutesByFullPath {
   '/contato': typeof ContatoRoute
   '/diagnostico': typeof DiagnosticoRoute
   '/diagnostico-gratuito': typeof DiagnosticoGratuitoRoute
+  '/epi-presidente-prudente': typeof EpiPresidentePrudenteRoute
+  '/extintor-presidente-prudente': typeof ExtintorPresidentePrudenteRoute
   '/faq': typeof FaqRoute
   '/guia-2027': typeof Guia2027Route
   '/privacidade': typeof PrivacidadeRoute
   '/sobre': typeof SobreRoute
+  '/tecnico-em-seguranca-do-trabalho-presidente-prudente': typeof TecnicoEmSegurancaDoTrabalhoPresidentePrudenteRoute
   '/termos': typeof TermosRoute
   '/venge-essencial': typeof VengeEssencialRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/cidades/$slug': typeof CidadesSlugRoute
   '/essencial/boas-vindas': typeof EssencialBoasVindasRoute
+  '/exame-admissional/$slug': typeof ExameAdmissionalSlugRoute
   '/exames/$slug': typeof ExamesSlugRoute
   '/segmentos/$slug': typeof SegmentosSlugRoute
   '/servicos/$slug': typeof ServicosSlugRoute
   '/blog/': typeof BlogIndexRoute
   '/cidades/': typeof CidadesIndexRoute
+  '/exame-admissional/': typeof ExameAdmissionalIndexRoute
   '/exames/': typeof ExamesIndexRoute
   '/segmentos/': typeof SegmentosIndexRoute
   '/servicos/': typeof ServicosIndexRoute
@@ -189,20 +226,25 @@ export interface FileRoutesByTo {
   '/contato': typeof ContatoRoute
   '/diagnostico': typeof DiagnosticoRoute
   '/diagnostico-gratuito': typeof DiagnosticoGratuitoRoute
+  '/epi-presidente-prudente': typeof EpiPresidentePrudenteRoute
+  '/extintor-presidente-prudente': typeof ExtintorPresidentePrudenteRoute
   '/faq': typeof FaqRoute
   '/guia-2027': typeof Guia2027Route
   '/privacidade': typeof PrivacidadeRoute
   '/sobre': typeof SobreRoute
+  '/tecnico-em-seguranca-do-trabalho-presidente-prudente': typeof TecnicoEmSegurancaDoTrabalhoPresidentePrudenteRoute
   '/termos': typeof TermosRoute
   '/venge-essencial': typeof VengeEssencialRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/cidades/$slug': typeof CidadesSlugRoute
   '/essencial/boas-vindas': typeof EssencialBoasVindasRoute
+  '/exame-admissional/$slug': typeof ExameAdmissionalSlugRoute
   '/exames/$slug': typeof ExamesSlugRoute
   '/segmentos/$slug': typeof SegmentosSlugRoute
   '/servicos/$slug': typeof ServicosSlugRoute
   '/blog': typeof BlogIndexRoute
   '/cidades': typeof CidadesIndexRoute
+  '/exame-admissional': typeof ExameAdmissionalIndexRoute
   '/exames': typeof ExamesIndexRoute
   '/segmentos': typeof SegmentosIndexRoute
   '/servicos': typeof ServicosIndexRoute
@@ -216,20 +258,25 @@ export interface FileRoutesById {
   '/contato': typeof ContatoRoute
   '/diagnostico': typeof DiagnosticoRoute
   '/diagnostico-gratuito': typeof DiagnosticoGratuitoRoute
+  '/epi-presidente-prudente': typeof EpiPresidentePrudenteRoute
+  '/extintor-presidente-prudente': typeof ExtintorPresidentePrudenteRoute
   '/faq': typeof FaqRoute
   '/guia-2027': typeof Guia2027Route
   '/privacidade': typeof PrivacidadeRoute
   '/sobre': typeof SobreRoute
+  '/tecnico-em-seguranca-do-trabalho-presidente-prudente': typeof TecnicoEmSegurancaDoTrabalhoPresidentePrudenteRoute
   '/termos': typeof TermosRoute
   '/venge-essencial': typeof VengeEssencialRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/cidades/$slug': typeof CidadesSlugRoute
   '/essencial/boas-vindas': typeof EssencialBoasVindasRoute
+  '/exame-admissional/$slug': typeof ExameAdmissionalSlugRoute
   '/exames/$slug': typeof ExamesSlugRoute
   '/segmentos/$slug': typeof SegmentosSlugRoute
   '/servicos/$slug': typeof ServicosSlugRoute
   '/blog/': typeof BlogIndexRoute
   '/cidades/': typeof CidadesIndexRoute
+  '/exame-admissional/': typeof ExameAdmissionalIndexRoute
   '/exames/': typeof ExamesIndexRoute
   '/segmentos/': typeof SegmentosIndexRoute
   '/servicos/': typeof ServicosIndexRoute
@@ -244,20 +291,25 @@ export interface FileRouteTypes {
     | '/contato'
     | '/diagnostico'
     | '/diagnostico-gratuito'
+    | '/epi-presidente-prudente'
+    | '/extintor-presidente-prudente'
     | '/faq'
     | '/guia-2027'
     | '/privacidade'
     | '/sobre'
+    | '/tecnico-em-seguranca-do-trabalho-presidente-prudente'
     | '/termos'
     | '/venge-essencial'
     | '/blog/$slug'
     | '/cidades/$slug'
     | '/essencial/boas-vindas'
+    | '/exame-admissional/$slug'
     | '/exames/$slug'
     | '/segmentos/$slug'
     | '/servicos/$slug'
     | '/blog/'
     | '/cidades/'
+    | '/exame-admissional/'
     | '/exames/'
     | '/segmentos/'
     | '/servicos/'
@@ -270,20 +322,25 @@ export interface FileRouteTypes {
     | '/contato'
     | '/diagnostico'
     | '/diagnostico-gratuito'
+    | '/epi-presidente-prudente'
+    | '/extintor-presidente-prudente'
     | '/faq'
     | '/guia-2027'
     | '/privacidade'
     | '/sobre'
+    | '/tecnico-em-seguranca-do-trabalho-presidente-prudente'
     | '/termos'
     | '/venge-essencial'
     | '/blog/$slug'
     | '/cidades/$slug'
     | '/essencial/boas-vindas'
+    | '/exame-admissional/$slug'
     | '/exames/$slug'
     | '/segmentos/$slug'
     | '/servicos/$slug'
     | '/blog'
     | '/cidades'
+    | '/exame-admissional'
     | '/exames'
     | '/segmentos'
     | '/servicos'
@@ -296,20 +353,25 @@ export interface FileRouteTypes {
     | '/contato'
     | '/diagnostico'
     | '/diagnostico-gratuito'
+    | '/epi-presidente-prudente'
+    | '/extintor-presidente-prudente'
     | '/faq'
     | '/guia-2027'
     | '/privacidade'
     | '/sobre'
+    | '/tecnico-em-seguranca-do-trabalho-presidente-prudente'
     | '/termos'
     | '/venge-essencial'
     | '/blog/$slug'
     | '/cidades/$slug'
     | '/essencial/boas-vindas'
+    | '/exame-admissional/$slug'
     | '/exames/$slug'
     | '/segmentos/$slug'
     | '/servicos/$slug'
     | '/blog/'
     | '/cidades/'
+    | '/exame-admissional/'
     | '/exames/'
     | '/segmentos/'
     | '/servicos/'
@@ -323,20 +385,25 @@ export interface RootRouteChildren {
   ContatoRoute: typeof ContatoRoute
   DiagnosticoRoute: typeof DiagnosticoRoute
   DiagnosticoGratuitoRoute: typeof DiagnosticoGratuitoRoute
+  EpiPresidentePrudenteRoute: typeof EpiPresidentePrudenteRoute
+  ExtintorPresidentePrudenteRoute: typeof ExtintorPresidentePrudenteRoute
   FaqRoute: typeof FaqRoute
   Guia2027Route: typeof Guia2027Route
   PrivacidadeRoute: typeof PrivacidadeRoute
   SobreRoute: typeof SobreRoute
+  TecnicoEmSegurancaDoTrabalhoPresidentePrudenteRoute: typeof TecnicoEmSegurancaDoTrabalhoPresidentePrudenteRoute
   TermosRoute: typeof TermosRoute
   VengeEssencialRoute: typeof VengeEssencialRoute
   BlogSlugRoute: typeof BlogSlugRoute
   CidadesSlugRoute: typeof CidadesSlugRoute
   EssencialBoasVindasRoute: typeof EssencialBoasVindasRoute
+  ExameAdmissionalSlugRoute: typeof ExameAdmissionalSlugRoute
   ExamesSlugRoute: typeof ExamesSlugRoute
   SegmentosSlugRoute: typeof SegmentosSlugRoute
   ServicosSlugRoute: typeof ServicosSlugRoute
   BlogIndexRoute: typeof BlogIndexRoute
   CidadesIndexRoute: typeof CidadesIndexRoute
+  ExameAdmissionalIndexRoute: typeof ExameAdmissionalIndexRoute
   ExamesIndexRoute: typeof ExamesIndexRoute
   SegmentosIndexRoute: typeof SegmentosIndexRoute
   ServicosIndexRoute: typeof ServicosIndexRoute
@@ -393,6 +460,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DiagnosticoGratuitoRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/epi-presidente-prudente': {
+      id: '/epi-presidente-prudente'
+      path: '/epi-presidente-prudente'
+      fullPath: '/epi-presidente-prudente'
+      preLoaderRoute: typeof EpiPresidentePrudenteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/extintor-presidente-prudente': {
+      id: '/extintor-presidente-prudente'
+      path: '/extintor-presidente-prudente'
+      fullPath: '/extintor-presidente-prudente'
+      preLoaderRoute: typeof ExtintorPresidentePrudenteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/faq': {
       id: '/faq'
       path: '/faq'
@@ -419,6 +500,13 @@ declare module '@tanstack/react-router' {
       path: '/sobre'
       fullPath: '/sobre'
       preLoaderRoute: typeof SobreRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/tecnico-em-seguranca-do-trabalho-presidente-prudente': {
+      id: '/tecnico-em-seguranca-do-trabalho-presidente-prudente'
+      path: '/tecnico-em-seguranca-do-trabalho-presidente-prudente'
+      fullPath: '/tecnico-em-seguranca-do-trabalho-presidente-prudente'
+      preLoaderRoute: typeof TecnicoEmSegurancaDoTrabalhoPresidentePrudenteRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/termos': {
@@ -468,6 +556,20 @@ declare module '@tanstack/react-router' {
       path: '/essencial/boas-vindas'
       fullPath: '/essencial/boas-vindas'
       preLoaderRoute: typeof EssencialBoasVindasRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/exame-admissional/': {
+      id: '/exame-admissional/'
+      path: '/exame-admissional'
+      fullPath: '/exame-admissional/'
+      preLoaderRoute: typeof ExameAdmissionalIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/exame-admissional/$slug': {
+      id: '/exame-admissional/$slug'
+      path: '/exame-admissional/$slug'
+      fullPath: '/exame-admissional/$slug'
+      preLoaderRoute: typeof ExameAdmissionalSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/exames/': {
@@ -523,20 +625,26 @@ const rootRouteChildren: RootRouteChildren = {
   ContatoRoute: ContatoRoute,
   DiagnosticoRoute: DiagnosticoRoute,
   DiagnosticoGratuitoRoute: DiagnosticoGratuitoRoute,
+  EpiPresidentePrudenteRoute: EpiPresidentePrudenteRoute,
+  ExtintorPresidentePrudenteRoute: ExtintorPresidentePrudenteRoute,
   FaqRoute: FaqRoute,
   Guia2027Route: Guia2027Route,
   PrivacidadeRoute: PrivacidadeRoute,
   SobreRoute: SobreRoute,
+  TecnicoEmSegurancaDoTrabalhoPresidentePrudenteRoute:
+    TecnicoEmSegurancaDoTrabalhoPresidentePrudenteRoute,
   TermosRoute: TermosRoute,
   VengeEssencialRoute: VengeEssencialRoute,
   BlogSlugRoute: BlogSlugRoute,
   CidadesSlugRoute: CidadesSlugRoute,
   EssencialBoasVindasRoute: EssencialBoasVindasRoute,
+  ExameAdmissionalSlugRoute: ExameAdmissionalSlugRoute,
   ExamesSlugRoute: ExamesSlugRoute,
   SegmentosSlugRoute: SegmentosSlugRoute,
   ServicosSlugRoute: ServicosSlugRoute,
   BlogIndexRoute: BlogIndexRoute,
   CidadesIndexRoute: CidadesIndexRoute,
+  ExameAdmissionalIndexRoute: ExameAdmissionalIndexRoute,
   ExamesIndexRoute: ExamesIndexRoute,
   SegmentosIndexRoute: SegmentosIndexRoute,
   ServicosIndexRoute: ServicosIndexRoute,

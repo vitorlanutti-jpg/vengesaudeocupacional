@@ -93,6 +93,12 @@ function CityPage() {
               </p>
             </div>
             <div className="blk">
+              <h2>Exame admissional em {c.name}</h2>
+              <p>
+                Vai contratar? Veja como funciona o <Link to="/exame-admissional/$slug" params={{ slug: c.slug }}>exame admissional em {c.name}</Link>: quando fazer, quem paga e o que registrar no eSocial.
+              </p>
+            </div>
+            <div className="blk">
               <h2>Quem precisa</h2>
               <p>
                 Toda empresa com ao menos um empregado CLT em {c.name} precisa gerenciar riscos ocupacionais (PGR) e, em regra, ter o PCMSO e os ASO em dia. Os laudos e os treinamentos dependem da atividade: o diagnóstico gratuito aponta o que se aplica ao seu caso.

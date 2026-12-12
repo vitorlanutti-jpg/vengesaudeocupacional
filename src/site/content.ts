@@ -432,6 +432,7 @@ export const NAV_MENU: Array<{ label: string; to: string; items?: Array<{ to: st
     items: [
       { to: "/servicos", label: "Todos os serviços" },
       { to: "/exames", label: "Exames ocupacionais" },
+      { to: "/exame-admissional", label: "Exame admissional por cidade" },
       { to: "/venge-essencial", label: "Venge Essencial" },
       { to: "/diagnostico-gratuito", label: "Diagnóstico gratuito" },
     ],
