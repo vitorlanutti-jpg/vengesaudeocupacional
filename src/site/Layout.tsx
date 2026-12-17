@@ -108,6 +108,10 @@ export function SiteLayout({ children }: { children: ReactNode }) {
             <Link to="/faq">Perguntas frequentes</Link>
             <Link to="/checklist">Checklist gratuito</Link>
             <Link to="/guia-2027">Guia SST 2027</Link>
+            <Link to="/exame-admissional">Exame admissional por cidade</Link>
+            <Link to="/tecnico-em-seguranca-do-trabalho-presidente-prudente">Técnico em SST</Link>
+            <Link to="/epi-presidente-prudente">EPI na empresa</Link>
+            <Link to="/extintor-presidente-prudente">Extintor e incêndio</Link>
             <Link to="/termos">Termos de uso</Link>
             <Link to="/privacidade">Política de privacidade</Link>
           </div>

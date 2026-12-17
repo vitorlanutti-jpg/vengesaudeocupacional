@@ -6,7 +6,7 @@ import { breadcrumb, pageHead } from "@/site/seo";
 export const Route = createFileRoute("/servicos/")({
   head: () =>
     pageHead({
-      title: "Serviços de SST em Presidente Prudente | PGR, PCMSO, LTCAT, NR e eSocial | Venge",
+      title: "Serviços de SST em Presidente Prudente: PGR, PCMSO, LTCAT | Venge",
       description:
         "Todos os serviços de segurança e saúde ocupacional da Venge: PGR, PCMSO e exames, LTCAT e LTIP, treinamentos de NR, eSocial SST e análise de FAP e RAT.",
       path: "/servicos",

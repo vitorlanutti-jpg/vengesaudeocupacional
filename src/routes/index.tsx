@@ -21,7 +21,7 @@ const ASSETS: Array<[string, string]> = [
 const fix = (s: string) => ASSETS.reduce((a, [k, v]) => a.split(k).join(v), s);
 const BODY = fix(HOME_BODY);
 
-const TITLE = "Venge Saúde Ocupacional | Segurança do Trabalho em Presidente Prudente e Oeste Paulista";
+const TITLE = "Venge | Segurança do Trabalho em Presidente Prudente";
 const DESC =
   "Blindagem para empresas do Oeste Paulista: PGR, PCMSO, LTCAT, treinamentos de NRs e eSocial SST em dia. Diagnóstico gratuito pelo WhatsApp.";
 

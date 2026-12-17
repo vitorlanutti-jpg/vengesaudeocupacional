@@ -13,7 +13,7 @@ export const Route = createFileRoute("/exame-admissional/$slug")({
     const path = `/exame-admissional/${c.slug}`;
     return localHead({
       path,
-      title: `Exame admissional em ${c.name}: como fazer, quem paga e o que a empresa precisa | Venge`,
+      title: `Exame admissional em ${c.name}: como fazer e quem paga | Venge`,
       description: `Exame admissional para empresas de ${c.name}: quando fazer, quem paga, que exames podem entrar e o que registrar no eSocial. Orçamento pela função.`,
       crumbs: [["Início", "/"], ["Exame admissional", "/exame-admissional"], [c.name, path]],
       faq: admissionalFaq(c.name),

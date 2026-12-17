@@ -6,7 +6,7 @@ import { breadcrumb, pageHead } from "@/site/seo";
 export const Route = createFileRoute("/exames/")({
   head: () =>
     pageHead({
-      title: "Exames ocupacionais em Presidente Prudente: ASO, audiometria, espirometria | Venge",
+      title: "Exames ocupacionais em Presidente Prudente | Venge",
       description: "ASO, audiometria, espirometria, acuidade visual e exames laboratoriais: quando cada exame ocupacional é exigido e o que a empresa deve controlar.",
       path: "/exames",
       jsonLd: breadcrumb([["Início", "/"], ["Exames ocupacionais", "/exames"]]),

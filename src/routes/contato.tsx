@@ -7,7 +7,7 @@ import { breadcrumb, pageHead } from "@/site/seo";
 export const Route = createFileRoute("/contato")({
   head: () =>
     pageHead({
-      title: "Contato e diagnóstico gratuito | Venge Saúde Ocupacional em Presidente Prudente",
+      title: "Contato e diagnóstico gratuito | Venge",
       description:
         "Fale com a Venge: endereço, mapa, telefone e WhatsApp. Peça seu diagnóstico gratuito de SST em Presidente Prudente e Oeste Paulista.",
       path: "/contato",

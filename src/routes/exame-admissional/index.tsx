@@ -20,7 +20,7 @@ export const Route = createFileRoute("/exame-admissional/")({
       />
       <section className="pg">
         <div className="wrap grid g3">
-          {LOCAL_CITIES.map((c) => (
+          {LOCAL_CITIES.filter((c) => !c.near).map((c) => (
             <Link key={c.slug} to="/exame-admissional/$slug" params={{ slug: c.slug }} className="card">
               <h3>{c.name}</h3>
               <span className="more">Ver como funciona →</span>

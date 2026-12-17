@@ -98,6 +98,16 @@ function CityPage() {
                 Vai contratar? Veja como funciona o <Link to="/exame-admissional/$slug" params={{ slug: c.slug }}>exame admissional em {c.name}</Link>: quando fazer, quem paga e o que registrar no eSocial.
               </p>
             </div>
+            {c.slug === "presidente-prudente" && (
+              <div className="blk">
+                <h2>Guias para empresas de Presidente Prudente</h2>
+                <ul>
+                  <li><Link to="/tecnico-em-seguranca-do-trabalho-presidente-prudente">Técnico em segurança do trabalho: quando a empresa precisa</Link></li>
+                  <li><Link to="/epi-presidente-prudente">EPI: o que a empresa precisa fornecer e comprovar</Link></li>
+                  <li><Link to="/extintor-presidente-prudente">Extintor de incêndio: o que ter e manter em dia</Link></li>
+                </ul>
+              </div>
+            )}
             <div className="blk">
               <h2>Quem precisa</h2>
               <p>

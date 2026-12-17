@@ -6,7 +6,7 @@ import { breadcrumb, pageHead } from "@/site/seo";
 export const Route = createFileRoute("/segmentos/")({
   head: () =>
     pageHead({
-      title: "SST por segmento: indústria, agro, comércio, construção e transportes | Venge",
+      title: "SST por segmento: indústria, agro, comércio e mais | Venge",
       description: "Segurança e saúde ocupacional para indústria, agronegócio, comércio e serviços, construção civil e transportes no Oeste Paulista.",
       path: "/segmentos",
       jsonLd: breadcrumb([["Início", "/"], ["Segmentos", "/segmentos"]]),

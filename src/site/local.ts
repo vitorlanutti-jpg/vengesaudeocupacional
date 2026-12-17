@@ -202,7 +202,7 @@ export const LOCAL_PAGES: Record<"tecnico" | "epi" | "extintor", LocalPageData> 
   },
   extintor: {
     path: "/extintor-presidente-prudente",
-    title: "Extintor de incêndio em Presidente Prudente: o que a empresa precisa | Venge",
+    title: "Extintor em Presidente Prudente: o que a empresa precisa | Venge",
     description: "Extintor na empresa: regras do Corpo de Bombeiros de SP e da NR-23, manutenção, sinalização e treinamento. Guia para empresas de Presidente Prudente.",
     crumb: "Extintor",
     h1: "Extintor de incêndio em Presidente Prudente: o que a empresa precisa ter e manter",
