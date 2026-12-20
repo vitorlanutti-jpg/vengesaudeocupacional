@@ -34,6 +34,13 @@ import { Route as ExameAdmissionalIndexRouteImport } from './routes/exame-admiss
 import { Route as ExameAdmissionalSlugRouteImport } from './routes/exame-admissional/$slug'
 import { Route as ExamesIndexRouteImport } from './routes/exames/index'
 import { Route as ExamesSlugRouteImport } from './routes/exames/$slug'
+import { Route as FerramentasIndexRouteImport } from './routes/ferramentas/index'
+import { Route as FerramentasAbsenteismoRotatividadeRouteImport } from './routes/ferramentas/absenteismo-rotatividade'
+import { Route as FerramentasCalendario2027RouteImport } from './routes/ferramentas/calendario-2027'
+import { Route as FerramentasCustoFuncionarioRouteImport } from './routes/ferramentas/custo-funcionario'
+import { Route as FerramentasGeradorDeVagaRouteImport } from './routes/ferramentas/gerador-de-vaga'
+import { Route as FerramentasPlanilhasRouteImport } from './routes/ferramentas/planilhas'
+import { Route as FerramentasRadarDeGestaoRouteImport } from './routes/ferramentas/radar-de-gestao'
 import { Route as SegmentosIndexRouteImport } from './routes/segmentos/index'
 import { Route as SegmentosSlugRouteImport } from './routes/segmentos/$slug'
 import { Route as ServicosIndexRouteImport } from './routes/servicos/index'
@@ -166,6 +173,46 @@ const ExamesSlugRoute = ExamesSlugRouteImport.update({
   path: '/exames/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const FerramentasIndexRoute = FerramentasIndexRouteImport.update({
+  id: '/ferramentas/',
+  path: '/ferramentas/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FerramentasAbsenteismoRotatividadeRoute =
+  FerramentasAbsenteismoRotatividadeRouteImport.update({
+    id: '/ferramentas/absenteismo-rotatividade',
+    path: '/ferramentas/absenteismo-rotatividade',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const FerramentasCalendario2027Route =
+  FerramentasCalendario2027RouteImport.update({
+    id: '/ferramentas/calendario-2027',
+    path: '/ferramentas/calendario-2027',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const FerramentasCustoFuncionarioRoute =
+  FerramentasCustoFuncionarioRouteImport.update({
+    id: '/ferramentas/custo-funcionario',
+    path: '/ferramentas/custo-funcionario',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const FerramentasGeradorDeVagaRoute =
+  FerramentasGeradorDeVagaRouteImport.update({
+    id: '/ferramentas/gerador-de-vaga',
+    path: '/ferramentas/gerador-de-vaga',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const FerramentasPlanilhasRoute = FerramentasPlanilhasRouteImport.update({
+  id: '/ferramentas/planilhas',
+  path: '/ferramentas/planilhas',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FerramentasRadarDeGestaoRoute =
+  FerramentasRadarDeGestaoRouteImport.update({
+    id: '/ferramentas/radar-de-gestao',
+    path: '/ferramentas/radar-de-gestao',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const SegmentosIndexRoute = SegmentosIndexRouteImport.update({
   id: '/segmentos/',
   path: '/segmentos/',
@@ -209,12 +256,19 @@ export interface FileRoutesByFullPath {
   '/essencial/boas-vindas': typeof EssencialBoasVindasRoute
   '/exame-admissional/$slug': typeof ExameAdmissionalSlugRoute
   '/exames/$slug': typeof ExamesSlugRoute
+  '/ferramentas/absenteismo-rotatividade': typeof FerramentasAbsenteismoRotatividadeRoute
+  '/ferramentas/calendario-2027': typeof FerramentasCalendario2027Route
+  '/ferramentas/custo-funcionario': typeof FerramentasCustoFuncionarioRoute
+  '/ferramentas/gerador-de-vaga': typeof FerramentasGeradorDeVagaRoute
+  '/ferramentas/planilhas': typeof FerramentasPlanilhasRoute
+  '/ferramentas/radar-de-gestao': typeof FerramentasRadarDeGestaoRoute
   '/segmentos/$slug': typeof SegmentosSlugRoute
   '/servicos/$slug': typeof ServicosSlugRoute
   '/blog/': typeof BlogIndexRoute
   '/cidades/': typeof CidadesIndexRoute
   '/exame-admissional/': typeof ExameAdmissionalIndexRoute
   '/exames/': typeof ExamesIndexRoute
+  '/ferramentas/': typeof FerramentasIndexRoute
   '/segmentos/': typeof SegmentosIndexRoute
   '/servicos/': typeof ServicosIndexRoute
 }
@@ -240,12 +294,19 @@ export interface FileRoutesByTo {
   '/essencial/boas-vindas': typeof EssencialBoasVindasRoute
   '/exame-admissional/$slug': typeof ExameAdmissionalSlugRoute
   '/exames/$slug': typeof ExamesSlugRoute
+  '/ferramentas/absenteismo-rotatividade': typeof FerramentasAbsenteismoRotatividadeRoute
+  '/ferramentas/calendario-2027': typeof FerramentasCalendario2027Route
+  '/ferramentas/custo-funcionario': typeof FerramentasCustoFuncionarioRoute
+  '/ferramentas/gerador-de-vaga': typeof FerramentasGeradorDeVagaRoute
+  '/ferramentas/planilhas': typeof FerramentasPlanilhasRoute
+  '/ferramentas/radar-de-gestao': typeof FerramentasRadarDeGestaoRoute
   '/segmentos/$slug': typeof SegmentosSlugRoute
   '/servicos/$slug': typeof ServicosSlugRoute
   '/blog': typeof BlogIndexRoute
   '/cidades': typeof CidadesIndexRoute
   '/exame-admissional': typeof ExameAdmissionalIndexRoute
   '/exames': typeof ExamesIndexRoute
+  '/ferramentas': typeof FerramentasIndexRoute
   '/segmentos': typeof SegmentosIndexRoute
   '/servicos': typeof ServicosIndexRoute
 }
@@ -272,12 +333,19 @@ export interface FileRoutesById {
   '/essencial/boas-vindas': typeof EssencialBoasVindasRoute
   '/exame-admissional/$slug': typeof ExameAdmissionalSlugRoute
   '/exames/$slug': typeof ExamesSlugRoute
+  '/ferramentas/absenteismo-rotatividade': typeof FerramentasAbsenteismoRotatividadeRoute
+  '/ferramentas/calendario-2027': typeof FerramentasCalendario2027Route
+  '/ferramentas/custo-funcionario': typeof FerramentasCustoFuncionarioRoute
+  '/ferramentas/gerador-de-vaga': typeof FerramentasGeradorDeVagaRoute
+  '/ferramentas/planilhas': typeof FerramentasPlanilhasRoute
+  '/ferramentas/radar-de-gestao': typeof FerramentasRadarDeGestaoRoute
   '/segmentos/$slug': typeof SegmentosSlugRoute
   '/servicos/$slug': typeof ServicosSlugRoute
   '/blog/': typeof BlogIndexRoute
   '/cidades/': typeof CidadesIndexRoute
   '/exame-admissional/': typeof ExameAdmissionalIndexRoute
   '/exames/': typeof ExamesIndexRoute
+  '/ferramentas/': typeof FerramentasIndexRoute
   '/segmentos/': typeof SegmentosIndexRoute
   '/servicos/': typeof ServicosIndexRoute
 }
@@ -305,12 +373,19 @@ export interface FileRouteTypes {
     | '/essencial/boas-vindas'
     | '/exame-admissional/$slug'
     | '/exames/$slug'
+    | '/ferramentas/absenteismo-rotatividade'
+    | '/ferramentas/calendario-2027'
+    | '/ferramentas/custo-funcionario'
+    | '/ferramentas/gerador-de-vaga'
+    | '/ferramentas/planilhas'
+    | '/ferramentas/radar-de-gestao'
     | '/segmentos/$slug'
     | '/servicos/$slug'
     | '/blog/'
     | '/cidades/'
     | '/exame-admissional/'
     | '/exames/'
+    | '/ferramentas/'
     | '/segmentos/'
     | '/servicos/'
   fileRoutesByTo: FileRoutesByTo
@@ -336,12 +411,19 @@ export interface FileRouteTypes {
     | '/essencial/boas-vindas'
     | '/exame-admissional/$slug'
     | '/exames/$slug'
+    | '/ferramentas/absenteismo-rotatividade'
+    | '/ferramentas/calendario-2027'
+    | '/ferramentas/custo-funcionario'
+    | '/ferramentas/gerador-de-vaga'
+    | '/ferramentas/planilhas'
+    | '/ferramentas/radar-de-gestao'
     | '/segmentos/$slug'
     | '/servicos/$slug'
     | '/blog'
     | '/cidades'
     | '/exame-admissional'
     | '/exames'
+    | '/ferramentas'
     | '/segmentos'
     | '/servicos'
   id:
@@ -367,12 +449,19 @@ export interface FileRouteTypes {
     | '/essencial/boas-vindas'
     | '/exame-admissional/$slug'
     | '/exames/$slug'
+    | '/ferramentas/absenteismo-rotatividade'
+    | '/ferramentas/calendario-2027'
+    | '/ferramentas/custo-funcionario'
+    | '/ferramentas/gerador-de-vaga'
+    | '/ferramentas/planilhas'
+    | '/ferramentas/radar-de-gestao'
     | '/segmentos/$slug'
     | '/servicos/$slug'
     | '/blog/'
     | '/cidades/'
     | '/exame-admissional/'
     | '/exames/'
+    | '/ferramentas/'
     | '/segmentos/'
     | '/servicos/'
   fileRoutesById: FileRoutesById
@@ -399,12 +488,19 @@ export interface RootRouteChildren {
   EssencialBoasVindasRoute: typeof EssencialBoasVindasRoute
   ExameAdmissionalSlugRoute: typeof ExameAdmissionalSlugRoute
   ExamesSlugRoute: typeof ExamesSlugRoute
+  FerramentasAbsenteismoRotatividadeRoute: typeof FerramentasAbsenteismoRotatividadeRoute
+  FerramentasCalendario2027Route: typeof FerramentasCalendario2027Route
+  FerramentasCustoFuncionarioRoute: typeof FerramentasCustoFuncionarioRoute
+  FerramentasGeradorDeVagaRoute: typeof FerramentasGeradorDeVagaRoute
+  FerramentasPlanilhasRoute: typeof FerramentasPlanilhasRoute
+  FerramentasRadarDeGestaoRoute: typeof FerramentasRadarDeGestaoRoute
   SegmentosSlugRoute: typeof SegmentosSlugRoute
   ServicosSlugRoute: typeof ServicosSlugRoute
   BlogIndexRoute: typeof BlogIndexRoute
   CidadesIndexRoute: typeof CidadesIndexRoute
   ExameAdmissionalIndexRoute: typeof ExameAdmissionalIndexRoute
   ExamesIndexRoute: typeof ExamesIndexRoute
+  FerramentasIndexRoute: typeof FerramentasIndexRoute
   SegmentosIndexRoute: typeof SegmentosIndexRoute
   ServicosIndexRoute: typeof ServicosIndexRoute
 }
@@ -586,6 +682,55 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ExamesSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/ferramentas/': {
+      id: '/ferramentas/'
+      path: '/ferramentas'
+      fullPath: '/ferramentas/'
+      preLoaderRoute: typeof FerramentasIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ferramentas/absenteismo-rotatividade': {
+      id: '/ferramentas/absenteismo-rotatividade'
+      path: '/ferramentas/absenteismo-rotatividade'
+      fullPath: '/ferramentas/absenteismo-rotatividade'
+      preLoaderRoute: typeof FerramentasAbsenteismoRotatividadeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ferramentas/calendario-2027': {
+      id: '/ferramentas/calendario-2027'
+      path: '/ferramentas/calendario-2027'
+      fullPath: '/ferramentas/calendario-2027'
+      preLoaderRoute: typeof FerramentasCalendario2027RouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ferramentas/custo-funcionario': {
+      id: '/ferramentas/custo-funcionario'
+      path: '/ferramentas/custo-funcionario'
+      fullPath: '/ferramentas/custo-funcionario'
+      preLoaderRoute: typeof FerramentasCustoFuncionarioRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ferramentas/gerador-de-vaga': {
+      id: '/ferramentas/gerador-de-vaga'
+      path: '/ferramentas/gerador-de-vaga'
+      fullPath: '/ferramentas/gerador-de-vaga'
+      preLoaderRoute: typeof FerramentasGeradorDeVagaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ferramentas/planilhas': {
+      id: '/ferramentas/planilhas'
+      path: '/ferramentas/planilhas'
+      fullPath: '/ferramentas/planilhas'
+      preLoaderRoute: typeof FerramentasPlanilhasRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ferramentas/radar-de-gestao': {
+      id: '/ferramentas/radar-de-gestao'
+      path: '/ferramentas/radar-de-gestao'
+      fullPath: '/ferramentas/radar-de-gestao'
+      preLoaderRoute: typeof FerramentasRadarDeGestaoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/segmentos/': {
       id: '/segmentos/'
       path: '/segmentos'
@@ -640,12 +785,20 @@ const rootRouteChildren: RootRouteChildren = {
   EssencialBoasVindasRoute: EssencialBoasVindasRoute,
   ExameAdmissionalSlugRoute: ExameAdmissionalSlugRoute,
   ExamesSlugRoute: ExamesSlugRoute,
+  FerramentasAbsenteismoRotatividadeRoute:
+    FerramentasAbsenteismoRotatividadeRoute,
+  FerramentasCalendario2027Route: FerramentasCalendario2027Route,
+  FerramentasCustoFuncionarioRoute: FerramentasCustoFuncionarioRoute,
+  FerramentasGeradorDeVagaRoute: FerramentasGeradorDeVagaRoute,
+  FerramentasPlanilhasRoute: FerramentasPlanilhasRoute,
+  FerramentasRadarDeGestaoRoute: FerramentasRadarDeGestaoRoute,
   SegmentosSlugRoute: SegmentosSlugRoute,
   ServicosSlugRoute: ServicosSlugRoute,
   BlogIndexRoute: BlogIndexRoute,
   CidadesIndexRoute: CidadesIndexRoute,
   ExameAdmissionalIndexRoute: ExameAdmissionalIndexRoute,
   ExamesIndexRoute: ExamesIndexRoute,
+  FerramentasIndexRoute: FerramentasIndexRoute,
   SegmentosIndexRoute: SegmentosIndexRoute,
   ServicosIndexRoute: ServicosIndexRoute,
 }
