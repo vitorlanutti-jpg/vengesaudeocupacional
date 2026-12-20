@@ -1,23 +1,13 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { PageHero, SiteLayout } from "@/site/Layout";
-import { breadcrumb, pageHead } from "@/site/seo";
+import { ToolSeo } from "@/site/tools/ToolSeo";
+import { toolHead } from "@/site/tools/seo-head";
 import { Bridge, Disclaimer, LeadGate, ToolStyles, gt } from "@/site/tools/kit";
 import type { Origem } from "@/site/tools/kit";
 
 export const Route = createFileRoute("/ferramentas/planilhas")({
-  head: () =>
-    pageHead({
-      title: "Planilhas gratuitas para gestores: financeira da PME e planejamento 2027 | Venge",
-      description:
-        "Baixe grátis a planilha financeira da PME (fluxo de caixa, DRE e painel) e a planilha de planejamento 2027 do gestor (metas, orçamento e calendário).",
-      path: "/ferramentas/planilhas",
-      jsonLd: breadcrumb([
-        ["Início", "/"],
-        ["Ferramentas gratuitas", "/ferramentas"],
-        ["Planilhas gratuitas", "/ferramentas/planilhas"],
-      ]),
-    }),
+  head: () => toolHead("planilhas"),
   component: Page,
 });
 
@@ -122,6 +112,7 @@ function Page() {
           ) : null}
         </div>
       </section>
+      <ToolSeo slug="planilhas" />
     </SiteLayout>
   );
 }

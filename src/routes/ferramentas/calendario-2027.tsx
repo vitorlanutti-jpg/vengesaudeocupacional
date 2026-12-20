@@ -1,23 +1,13 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
 import { PageHero, SiteLayout } from "@/site/Layout";
-import { breadcrumb, pageHead } from "@/site/seo";
+import { ToolSeo } from "@/site/tools/ToolSeo";
+import { toolHead } from "@/site/tools/seo-head";
 import { diaNaoUtil, diaSemana, obrigacoes2027, toIcs } from "@/site/tools/calc";
 import { Bridge, Disclaimer, LeadGate, ToolStyles, gt } from "@/site/tools/kit";
 
 export const Route = createFileRoute("/ferramentas/calendario-2027")({
-  head: () =>
-    pageHead({
-      title: "Calendário de obrigações 2027 para empresas (fiscal, trabalhista e SST) | Venge",
-      description:
-        "Calendário gratuito de 2027 com DAS, FGTS, 13º, DEFIS e os prazos de SST no eSocial, filtrado para a sua empresa, com arquivo para a sua agenda.",
-      path: "/ferramentas/calendario-2027",
-      jsonLd: breadcrumb([
-        ["Início", "/"],
-        ["Ferramentas gratuitas", "/ferramentas"],
-        ["Calendário de obrigações 2027", "/ferramentas/calendario-2027"],
-      ]),
-    }),
+  head: () => toolHead("calendario-2027"),
   component: Page,
 });
 
@@ -204,6 +194,7 @@ function Page() {
           ) : null}
         </div>
       </section>
+      <ToolSeo slug="calendario-2027" />
     </SiteLayout>
   );
 }

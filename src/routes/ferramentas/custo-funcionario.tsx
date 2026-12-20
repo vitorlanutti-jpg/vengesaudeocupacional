@@ -1,23 +1,13 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { PageHero, SiteLayout } from "@/site/Layout";
-import { breadcrumb, pageHead } from "@/site/seo";
+import { ToolSeo } from "@/site/tools/ToolSeo";
+import { toolHead } from "@/site/tools/seo-head";
 import { custoFuncionario, type Regime } from "@/site/tools/calc";
 import { Bridge, Disclaimer, LeadGate, Num, ToolStyles, brl, brl2, gt } from "@/site/tools/kit";
 
 export const Route = createFileRoute("/ferramentas/custo-funcionario")({
-  head: () =>
-    pageHead({
-      title: "Calculadora gratuita: custo real de um funcionário CLT | Venge",
-      description:
-        "Descubra quanto um funcionário CLT custa de verdade por mês e por ano: salário, 13º, férias, FGTS, encargos e benefícios, por regime tributário.",
-      path: "/ferramentas/custo-funcionario",
-      jsonLd: breadcrumb([
-        ["Início", "/"],
-        ["Ferramentas gratuitas", "/ferramentas"],
-        ["Custo real de um funcionário", "/ferramentas/custo-funcionario"],
-      ]),
-    }),
+  head: () => toolHead("custo-funcionario"),
   component: Page,
 });
 
@@ -280,6 +270,7 @@ function Page() {
           ) : null}
         </div>
       </section>
+      <ToolSeo slug="custo-funcionario" />
     </SiteLayout>
   );
 }

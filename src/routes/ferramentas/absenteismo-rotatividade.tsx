@@ -1,23 +1,13 @@
 import { Link, createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { PageHero, SiteLayout } from "@/site/Layout";
-import { breadcrumb, pageHead } from "@/site/seo";
+import { ToolSeo } from "@/site/tools/ToolSeo";
+import { toolHead } from "@/site/tools/seo-head";
 import { absenteismoRotatividade } from "@/site/tools/calc";
 import { Bridge, Disclaimer, LeadGate, Num, ToolStyles, brl, pct, gt } from "@/site/tools/kit";
 
 export const Route = createFileRoute("/ferramentas/absenteismo-rotatividade")({
-  head: () =>
-    pageHead({
-      title: "Calculadora gratuita: custo do absenteísmo e da rotatividade | Venge",
-      description:
-        "Calcule quanto as faltas e as saídas de funcionários custam por ano para a sua empresa, incluindo aviso prévio, multa do FGTS, reposição e treinamento.",
-      path: "/ferramentas/absenteismo-rotatividade",
-      jsonLd: breadcrumb([
-        ["Início", "/"],
-        ["Ferramentas gratuitas", "/ferramentas"],
-        ["Custo do absenteísmo e da rotatividade", "/ferramentas/absenteismo-rotatividade"],
-      ]),
-    }),
+  head: () => toolHead("absenteismo-rotatividade"),
   component: Page,
 });
 
@@ -288,6 +278,7 @@ function Page() {
           ) : null}
         </div>
       </section>
+      <ToolSeo slug="absenteismo-rotatividade" />
     </SiteLayout>
   );
 }

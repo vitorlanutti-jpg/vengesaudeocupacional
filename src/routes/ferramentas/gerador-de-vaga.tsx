@@ -1,23 +1,13 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { PageHero, SiteLayout } from "@/site/Layout";
-import { breadcrumb, pageHead } from "@/site/seo";
+import { ToolSeo } from "@/site/tools/ToolSeo";
+import { toolHead } from "@/site/tools/seo-head";
 import { COMPETENCIAS, gerarVaga } from "@/site/tools/calc";
 import { Bridge, Disclaimer, LeadGate, ToolStyles, gt } from "@/site/tools/kit";
 
 export const Route = createFileRoute("/ferramentas/gerador-de-vaga")({
-  head: () =>
-    pageHead({
-      title: "Gerador gratuito de anúncio de vaga e roteiro de entrevista | Venge",
-      description:
-        "Preencha os dados da vaga e receba um anúncio pronto, um roteiro de entrevista por competências e o checklist de contratação com exame admissional.",
-      path: "/ferramentas/gerador-de-vaga",
-      jsonLd: breadcrumb([
-        ["Início", "/"],
-        ["Ferramentas gratuitas", "/ferramentas"],
-        ["Gerador de vaga e roteiro de entrevista", "/ferramentas/gerador-de-vaga"],
-      ]),
-    }),
+  head: () => toolHead("gerador-de-vaga"),
   component: Page,
 });
 
@@ -227,6 +217,7 @@ function Page() {
           ) : null}
         </div>
       </section>
+      <ToolSeo slug="gerador-de-vaga" />
     </SiteLayout>
   );
 }

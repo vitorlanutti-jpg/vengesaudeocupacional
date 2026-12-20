@@ -9,23 +9,13 @@ import {
   ResponsiveContainer,
 } from "recharts";
 import { PageHero, SiteLayout } from "@/site/Layout";
-import { breadcrumb, pageHead } from "@/site/seo";
+import { ToolSeo } from "@/site/tools/ToolSeo";
+import { toolHead } from "@/site/tools/seo-head";
 import { PILARES, RESPOSTAS, notasPilares } from "@/site/tools/calc";
 import { Bridge, Disclaimer, LeadGate, ToolStyles, gt } from "@/site/tools/kit";
 
 export const Route = createFileRoute("/ferramentas/radar-de-gestao")({
-  head: () =>
-    pageHead({
-      title: "Radar de gestão: diagnóstico gratuito da sua empresa em 15 perguntas | Venge",
-      description:
-        "Responda 15 perguntas rápidas e veja num gráfico a maturidade da sua empresa em finanças, pessoas, processos, vendas e segurança e compliance.",
-      path: "/ferramentas/radar-de-gestao",
-      jsonLd: breadcrumb([
-        ["Início", "/"],
-        ["Ferramentas gratuitas", "/ferramentas"],
-        ["Radar de gestão", "/ferramentas/radar-de-gestao"],
-      ]),
-    }),
+  head: () => toolHead("radar-de-gestao"),
   component: Page,
 });
 
@@ -184,6 +174,7 @@ function Page() {
           ) : null}
         </div>
       </section>
+      <ToolSeo slug="radar-de-gestao" />
     </SiteLayout>
   );
 }

@@ -1,19 +1,10 @@
 import { Link, createFileRoute } from "@tanstack/react-router";
 import { PageHero, SiteLayout } from "@/site/Layout";
-import { breadcrumb, pageHead } from "@/site/seo";
+import { ToolSeo } from "@/site/tools/ToolSeo";
+import { toolHead } from "@/site/tools/seo-head";
 
 export const Route = createFileRoute("/ferramentas/")({
-  head: () =>
-    pageHead({
-      title: "Ferramentas gratuitas para gestores e empresários | Venge",
-      description:
-        "Calculadoras, planilhas e checklists gratuitos: custo real de funcionário, absenteísmo, calendário 2027, gerador de vaga, radar de gestão e planilhas em Excel.",
-      path: "/ferramentas",
-      jsonLd: breadcrumb([
-        ["Início", "/"],
-        ["Ferramentas gratuitas", "/ferramentas"],
-      ]),
-    }),
+  head: () => toolHead("index"),
   component: Page,
 });
 
@@ -69,6 +60,7 @@ function Page() {
           ))}
         </div>
       </section>
+      <ToolSeo slug="index" />
     </SiteLayout>
   );
 }
