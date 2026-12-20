@@ -14,7 +14,61 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      leads: {
+        Row: {
+          cargo: string | null
+          consentimento: boolean
+          consentimento_em: string | null
+          created_at: string
+          email: string
+          empresa: string | null
+          funcionarios: string | null
+          id: string
+          nome: string
+          origem: string
+          pagina: string | null
+          ramo: string | null
+          resultado: Json | null
+          status: string
+          whatsapp: string
+        }
+        ComputedFields: never
+        Insert: {
+          cargo?: string | null
+          consentimento?: boolean
+          consentimento_em?: string | null
+          created_at?: string
+          email: string
+          empresa?: string | null
+          funcionarios?: string | null
+          id?: string
+          nome: string
+          origem: string
+          pagina?: string | null
+          ramo?: string | null
+          resultado?: Json | null
+          status?: string
+          whatsapp: string
+        }
+        Update: {
+          cargo?: string | null
+          consentimento?: boolean
+          consentimento_em?: string | null
+          created_at?: string
+          email?: string
+          empresa?: string | null
+          funcionarios?: string | null
+          id?: string
+          nome?: string
+          origem?: string
+          pagina?: string | null
+          ramo?: string | null
+          resultado?: Json | null
+          status?: string
+          whatsapp?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
