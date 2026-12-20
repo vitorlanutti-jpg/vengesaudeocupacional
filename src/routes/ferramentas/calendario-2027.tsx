@@ -3,7 +3,7 @@ import { useMemo, useState } from "react";
 import { PageHero, SiteLayout } from "@/site/Layout";
 import { ToolSeo } from "@/site/tools/ToolSeo";
 import { toolHead } from "@/site/tools/seo-head";
-import { diaNaoUtil, diaSemana, obrigacoes2027, toIcs } from "@/site/tools/calc";
+import { ajusteNaoUtil, diaNaoUtil, diaSemana, obrigacoes2027, toIcs } from "@/site/tools/calc";
 import { Bridge, Disclaimer, LeadGate, ToolStyles, gt } from "@/site/tools/kit";
 
 export const Route = createFileRoute("/ferramentas/calendario-2027")({
@@ -151,6 +151,7 @@ function Page() {
                           <tbody>
                             {lista.map((o) => {
                               const nu = diaNaoUtil(o.data);
+                              const aj = ajusteNaoUtil(o.nome, o.data);
                               return (
                                 <tr key={o.data + o.nome}>
                                   <td>
@@ -161,7 +162,9 @@ function Page() {
                                     <div style={{ fontSize: 13.5, color: "var(--mut)" }}>
                                       {o.nota}
                                       {nu && o.tipo === "Obrigação"
-                                        ? ` Cai em ${nu}: confirme se o prazo é antecipado ou prorrogado.`
+                                        ? aj
+                                          ? ` Cai em ${nu}: prazo ${aj.regra} para ${aj.data.slice(8, 10)}/${aj.data.slice(5, 7)} (${diaSemana(aj.data)}).`
+                                          : ` Cai em ${nu}: confirme se o prazo é antecipado ou prorrogado.`
                                         : ""}
                                     </div>
                                   </td>

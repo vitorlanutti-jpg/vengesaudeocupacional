@@ -118,16 +118,16 @@ export const TOOL_SEO: Record<ToolSlug, ToolSeoInfo> = {
     h2: `Calendário de obrigações 2027 para empresas de ${LOCAL} e região`,
     paras: [
       `O calendário reúne os prazos que mais pegam o gestor: DAS, FGTS Digital, 13º salário, DEFIS e os eventos de SST no eSocial. Você baixa o arquivo e importa na agenda do celular ou do computador, com lembretes.`,
-      `Quando a data cai em fim de semana ou feriado, a ferramenta indica o dia. Os feriados considerados são os nacionais; confira se há feriado municipal em ${LOCAL} ou na sua cidade que altere o funcionamento de bancos e repartições.`,
+      `Quando o dia 20 cai em fim de semana ou feriado, a ferramenta mostra a data ajustada: o FGTS Digital antecipa para o dia útil anterior e o DAS passa para o dia útil seguinte. Os feriados considerados são os nacionais; confira se há feriado municipal em ${LOCAL} ou na sua cidade que altere o funcionamento de bancos e repartições.`,
     ],
     faq: [
       {
         q: "Quando vence o FGTS Digital?",
-        a: "O recolhimento vence no dia 20 do mês seguinte à competência e é pago por Pix. Confira sempre as orientações vigentes do FGTS Digital.",
+        a: "O recolhimento vence no dia 20 do mês seguinte à competência e é pago por Pix. Se o dia 20 cair em fim de semana ou feriado, o prazo é antecipado para o dia útil anterior, e não adiado. Em 2027 isso vale para fevereiro, março, junho e novembro.",
       },
       {
         q: "Quando vence o DAS do Simples Nacional?",
-        a: "O DAS vence no dia 20 de cada mês, referente ao mês anterior. A ferramenta mostra o dia útil correspondente quando a data cai em fim de semana ou feriado.",
+        a: "O DAS vence no dia 20 de cada mês, referente ao mês anterior. Se o dia 20 cair em fim de semana ou feriado, o vencimento passa para o primeiro dia útil seguinte. Em 2027 isso vale para fevereiro, março, junho e novembro.",
       },
       {
         q: "Quais são os prazos do 13º salário?",

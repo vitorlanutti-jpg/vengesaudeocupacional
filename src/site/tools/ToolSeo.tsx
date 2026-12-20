@@ -11,6 +11,21 @@ const OUTRAS: Array<[ToolSlug, string]> = [
   ["planilhas", "Planilhas em Excel"],
 ];
 
+const POST_DA_FERRAMENTA: Partial<Record<ToolSlug, [string, string]>> = {
+  "custo-funcionario": [
+    "quanto-custa-um-funcionario-clt-em-2027-conta-completa-com-exemplo",
+    "Quanto custa um funcionário CLT em 2027: a conta completa, com exemplo",
+  ],
+  "calendario-2027": [
+    "calendario-de-obrigacoes-2027-das-fgts-13-salario-e-esocial-sst",
+    "Calendário de obrigações 2027: DAS, FGTS, 13º salário e eSocial SST",
+  ],
+  "absenteismo-rotatividade": [
+    "absenteismo-e-rotatividade-como-calcular-quanto-custa-e-como-reduzir",
+    "Absenteísmo e rotatividade: como calcular, quanto custa e como reduzir",
+  ],
+};
+
 export function ToolSeo({ slug }: { slug: ToolSlug }) {
   const t = TOOL_SEO[slug];
   return (
@@ -22,6 +37,18 @@ export function ToolSeo({ slug }: { slug: ToolSlug }) {
             {p}
           </p>
         ))}
+        {POST_DA_FERRAMENTA[slug] ? (
+          <p style={{ marginTop: 6 }}>
+            Leia também:{" "}
+            <Link
+              to="/blog/$slug"
+              params={{ slug: POST_DA_FERRAMENTA[slug][0] }}
+              style={{ textDecoration: "underline", fontWeight: 600 }}
+            >
+              {POST_DA_FERRAMENTA[slug][1]}
+            </Link>
+          </p>
+        ) : null}
         <h3 style={{ fontSize: 22, margin: "34px 0 14px" }}>Perguntas frequentes</h3>
         {t.faq.map((f) => (
           <details key={f.q}>

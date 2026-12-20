@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   absenteismoRotatividade,
   custoFuncionario,
+  ajusteNaoUtil,
   diaNaoUtil,
   notasPilares,
   obrigacoes2027,
@@ -151,5 +152,20 @@ describe("gerarVaga", () => {
     expect(r.anuncio).toContain("• Emitir notas");
     expect(r.roteiro).toContain("[Organização]");
     expect(r.checklist).toContain("ASO");
+  });
+});
+
+describe("ajuste quando o dia 20 não é útil", () => {
+  it("FGTS antecipa e DAS prorroga", () => {
+    expect(ajusteNaoUtil("Recolhimento do FGTS (FGTS Digital)", "2027-02-20")).toEqual({
+      regra: "antecipado",
+      data: "2027-02-19",
+    });
+    expect(ajusteNaoUtil("DAS do Simples Nacional", "2027-06-20")).toEqual({
+      regra: "prorrogado",
+      data: "2027-06-21",
+    });
+    expect(ajusteNaoUtil("DAS do Simples Nacional", "2027-05-20")).toBeNull();
+    expect(ajusteNaoUtil("eSocial SST", "2027-02-20")).toBeNull();
   });
 });

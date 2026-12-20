@@ -234,6 +234,24 @@ export function diaNaoUtil(data: string): string | null {
   return FERIADOS_2027[data] ?? null;
 }
 
+// Quando o dia 20 não é útil: o FGTS Digital antecipa para o dia útil anterior (MTE/Caixa);
+// o DAS do Simples Nacional prorroga para o primeiro dia útil seguinte (Resolução CGSN 140/2018).
+export function ajusteNaoUtil(nome: string, data: string): { regra: string; data: string } | null {
+  if (!diaNaoUtil(data)) return null;
+  const antecipa = nome.startsWith("Recolhimento do FGTS");
+  const prorroga = nome.startsWith("DAS");
+  if (!antecipa && !prorroga) return null;
+  const [y, m, d] = data.split("-").map(Number);
+  const step = antecipa ? -1 : 1;
+  let dt = new Date(Date.UTC(y ?? 2027, (m ?? 1) - 1, d ?? 1));
+  let out = data;
+  for (let i = 0; i < 10 && diaNaoUtil(out); i++) {
+    dt = new Date(dt.getTime() + step * 86400000);
+    out = `${dt.getUTCFullYear()}-${d2(dt.getUTCMonth() + 1)}-${d2(dt.getUTCDate())}`;
+  }
+  return { regra: antecipa ? "antecipado" : "prorrogado", data: out };
+}
+
 export function diaSemana(data: string): string {
   const [y, m, d] = data.split("-").map(Number);
   const dt = new Date(Date.UTC(y ?? 2027, (m ?? 1) - 1, d ?? 1));
