@@ -148,17 +148,17 @@ function Page() {
           <div className="blk">
             <h2>2. Dê a procuração eletrônica à Venge</h2>
             <p>
-              A transmissão dos eventos de SST no eSocial depende dela. A procuração substitui o certificado digital: você não precisa
-              entregar certificado nem senha.
+              A transmissão dos eventos de SST no eSocial depende dela. Ela é feita no e-CAC, da Receita Federal. Você não precisa
+              entregar certificado digital nem senha à Venge.
             </p>
             <ul>
-              <li>Acesse o portal do eSocial com o seu login gov.br.</li>
-              <li>Abra a área de Procuração Eletrônica e cadastre uma nova procuração.</li>
+              <li>Acesse o e-CAC, da Receita Federal, com a sua conta gov.br.</li>
+              <li>Abra "Autorizações de Acesso (Procurações)" e clique em "+ Nova Autorização".</li>
               <li>
-                Informe o CNPJ da Venge: <b>{VENGE_CNPJ}</b>
+                Informe o CNPJ da Venge: <b>{VENGE_CNPJ}</b> e a validade.
               </li>
-              <li>Conceda poderes para os eventos de SST e confirme.</li>
-              <li>Avise a Venge pelo WhatsApp que a procuração foi feita.</li>
+              <li>Em serviços, selecione "eSocial – Grupo SST" e assine.</li>
+              <li>Avise a Venge pelo WhatsApp: a autorização só passa a valer depois que a Venge a aceitar no e-CAC.</li>
             </ul>
             <button className="btn btn-out" type="button" onClick={copy}>
               {copied ? "CNPJ copiado" : "Copiar CNPJ da Venge"}
