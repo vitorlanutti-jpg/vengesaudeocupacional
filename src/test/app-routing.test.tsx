@@ -34,6 +34,7 @@ describe("App routing", () => {
     "/diagnostico-gratuito",
     "/termos",
     "/checklist",
+    "/conformidade",
     "/guia-2027",
     "/exames",
     "/exames/aso",

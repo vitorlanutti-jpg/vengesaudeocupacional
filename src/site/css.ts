@@ -124,4 +124,32 @@ form .fine a{color:var(--lim)}
 .blk .btn-out:hover{background:var(--pet);color:var(--cre)}
 .blk>.fine,.blk p.fine{color:rgba(18,48,71,.7)}
 .blk form .fine{color:rgba(244,242,233,.78)}
+
+/* teste de conformidade (/conformidade) */
+.cf{background:var(--pet);color:var(--cre);min-height:calc(100vh - 76px);padding:48px 0 80px}
+.cfw{max-width:720px;margin:0 auto;padding:0 22px}
+.cfc,.cfr{padding:24px 0}
+.cf h1{font-size:clamp(32px,6vw,52px);margin-bottom:18px}
+.cfk{font-size:13px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--lim);margin-bottom:14px}
+.cfl{font-size:18px;font-weight:300;opacity:.9;margin:0 0 30px}
+.cfn{font-size:13.5px;opacity:.7;margin-top:18px}
+.cfs{display:block;margin-top:20px;background:none;border:0;color:var(--cre);opacity:.75;text-decoration:underline;font:inherit;font-size:15px;cursor:pointer}
+.cfp{height:6px;background:rgba(244,242,233,.15);border-radius:99px;margin-bottom:26px;overflow:hidden}
+.cfp div{height:100%;background:var(--lim);transition:width .25s}
+.cfq{font-size:clamp(24px,5vw,34px);margin-bottom:12px}
+.cfh{opacity:.75;font-size:16px;margin-bottom:28px}
+.cfo{display:grid;gap:12px}
+.cfo button{padding:18px 20px;border-radius:16px;font:inherit;font-size:18px;font-weight:600;cursor:pointer;border:2px solid rgba(244,242,233,.25);background:rgba(244,242,233,.06);color:var(--cre);text-align:left;transition:.15s}
+.cfo button:hover{border-color:var(--lim);background:rgba(196,216,46,.12)}
+.cfb{display:inline-block;padding:8px 16px;border-radius:99px;font-weight:700;font-size:15px;margin-bottom:26px}
+.cfb.r{background:#e5533d;color:#fff}.cfb.y{background:#f2b705;color:#123047}.cfb.g{background:var(--lim);color:var(--pet)}
+.cfg{list-style:none;display:grid;gap:14px;margin-bottom:26px}
+.cfg li{background:rgba(244,242,233,.07);border:1px solid rgba(244,242,233,.15);border-left:5px solid #e5533d;border-radius:14px;padding:18px 20px}
+.cfg strong{display:block;font-size:17px;line-height:1.35}
+.cfg span{display:block;font-size:13px;color:var(--lim);margin:6px 0}
+.cfg p{font-size:15px;opacity:.85;line-height:1.55}
+.cfform{background:var(--cre);color:var(--pet);border-radius:24px;padding:28px 24px;margin-top:30px}
+.cfform h2{font-size:clamp(24px,4.6vw,32px);margin-bottom:8px}
+.cfform>p{color:var(--mut);margin-bottom:18px}
+.cfform form{background:var(--pet);color:var(--cre);border-radius:20px;padding:22px}
 `;

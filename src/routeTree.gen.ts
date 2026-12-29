@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as ChecklistRouteImport } from './routes/checklist'
 import { Route as ClientesRouteImport } from './routes/clientes'
+import { Route as ConformidadeRouteImport } from './routes/conformidade'
 import { Route as ContadoresRouteImport } from './routes/contadores'
 import { Route as ContatoRouteImport } from './routes/contato'
 import { Route as DiagnosticoRouteImport } from './routes/diagnostico'
@@ -59,6 +60,11 @@ const ChecklistRoute = ChecklistRouteImport.update({
 const ClientesRoute = ClientesRouteImport.update({
   id: '/clientes',
   path: '/clientes',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ConformidadeRoute = ConformidadeRouteImport.update({
+  id: '/conformidade',
+  path: '/conformidade',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ContadoresRoute = ContadoresRouteImport.update({
@@ -238,6 +244,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/checklist': typeof ChecklistRoute
   '/clientes': typeof ClientesRoute
+  '/conformidade': typeof ConformidadeRoute
   '/contadores': typeof ContadoresRoute
   '/contato': typeof ContatoRoute
   '/diagnostico': typeof DiagnosticoRoute
@@ -276,6 +283,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/checklist': typeof ChecklistRoute
   '/clientes': typeof ClientesRoute
+  '/conformidade': typeof ConformidadeRoute
   '/contadores': typeof ContadoresRoute
   '/contato': typeof ContatoRoute
   '/diagnostico': typeof DiagnosticoRoute
@@ -315,6 +323,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/checklist': typeof ChecklistRoute
   '/clientes': typeof ClientesRoute
+  '/conformidade': typeof ConformidadeRoute
   '/contadores': typeof ContadoresRoute
   '/contato': typeof ContatoRoute
   '/diagnostico': typeof DiagnosticoRoute
@@ -355,6 +364,7 @@ export interface FileRouteTypes {
     | '/'
     | '/checklist'
     | '/clientes'
+    | '/conformidade'
     | '/contadores'
     | '/contato'
     | '/diagnostico'
@@ -393,6 +403,7 @@ export interface FileRouteTypes {
     | '/'
     | '/checklist'
     | '/clientes'
+    | '/conformidade'
     | '/contadores'
     | '/contato'
     | '/diagnostico'
@@ -431,6 +442,7 @@ export interface FileRouteTypes {
     | '/'
     | '/checklist'
     | '/clientes'
+    | '/conformidade'
     | '/contadores'
     | '/contato'
     | '/diagnostico'
@@ -470,6 +482,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   ChecklistRoute: typeof ChecklistRoute
   ClientesRoute: typeof ClientesRoute
+  ConformidadeRoute: typeof ConformidadeRoute
   ContadoresRoute: typeof ContadoresRoute
   ContatoRoute: typeof ContatoRoute
   DiagnosticoRoute: typeof DiagnosticoRoute
@@ -526,6 +539,13 @@ declare module '@tanstack/react-router' {
       path: '/clientes'
       fullPath: '/clientes'
       preLoaderRoute: typeof ClientesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/conformidade': {
+      id: '/conformidade'
+      path: '/conformidade'
+      fullPath: '/conformidade'
+      preLoaderRoute: typeof ConformidadeRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/contadores': {
@@ -766,6 +786,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   ChecklistRoute: ChecklistRoute,
   ClientesRoute: ClientesRoute,
+  ConformidadeRoute: ConformidadeRoute,
   ContadoresRoute: ContadoresRoute,
   ContatoRoute: ContatoRoute,
   DiagnosticoRoute: DiagnosticoRoute,

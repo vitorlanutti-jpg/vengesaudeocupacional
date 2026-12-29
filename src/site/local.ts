@@ -60,7 +60,7 @@ export const admissionalBlocks = (city: string, isHub: boolean): LocalBlock[] =>
   {
     h2: `Quando fazer em ${city}`,
     paras: [
-      `Antes do primeiro dia de trabalho. Contratar e deixar o exame "para depois" é uma das infrações mais comuns na fiscalização, e o trabalhador não deve começar a atuar sem o ASO.`,
+      `Antes do primeiro dia de trabalho. Contratar e deixar o exame "para depois" é um erro frequente, e o trabalhador não deve começar a atuar sem o ASO.`,
     ],
   },
   {
