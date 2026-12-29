@@ -1,8 +1,9 @@
 import { Link, createFileRoute } from "@tanstack/react-router";
-import { useEffect, useState, type FormEvent } from "react";
+import { useEffect, useState } from "react";
 import { SiteLayout } from "@/site/Layout";
 import { waLink } from "@/site/content";
 import { pageHead } from "@/site/seo";
+import { LeadGate, ToolStyles } from "@/site/tools/kit";
 
 type Q = { id: string; q: string; hint: string; why: string; okOpt?: string };
 
@@ -20,8 +21,6 @@ const QUESTIONS: Q[] = [
   { id: "cat", q: "Todo acidente de trabalho já teve a CAT emitida até o 1º dia útil seguinte?", hint: "Vale também para acidente de trajeto.", why: "A CAT deve ser emitida até o primeiro dia útil seguinte ao acidente. O atraso gera multa e pode prejudicar o benefício do trabalhador.", okOpt: "Nunca houve acidente" },
   { id: "fap", q: "Alguém já conferiu o RAT e o FAP que a empresa paga na folha, para ver se estão corretos?", hint: "É a alíquota de acidente de trabalho cobrada junto com o INSS.", why: "O FAP pode aumentar ou reduzir a alíquota do RAT. Quem nunca conferiu pode estar pagando mais do que deveria, e existe prazo para contestar." },
 ];
-
-const SIZES = ["1 a 5", "6 a 19", "20 a 49", "50 a 99", "100 ou mais"];
 
 const gt = (name: string, extra?: Record<string, unknown>) => {
   const g = (window as unknown as { gtag?: (...a: unknown[]) => void }).gtag;
@@ -45,7 +44,7 @@ function Page() {
   const [i, setI] = useState(0);
   const [ans, setAns] = useState<Record<string, string>>({});
   const [origin, setOrigin] = useState("video");
-  const [f, setF] = useState({ n: "", e: "", q: SIZES[0] ?? "" });
+  const [unlocked, setUnlocked] = useState(false);
 
   useEffect(() => {
     try {
@@ -67,7 +66,7 @@ function Page() {
     setAns(next);
     if (i + 1 >= QUESTIONS.length) {
       setStep("result");
-      gt("conformidade_resultado", { pendencias: QUESTIONS.filter((x) => next[x.id] !== "ok").length });
+      gt("conformidade_fim");
       window.scrollTo({ top: 0, behavior: "smooth" });
     } else setI(i + 1);
   };
@@ -76,13 +75,12 @@ function Page() {
   const level = n === 0 ? "Sem pendências nos itens básicos" : n <= 3 ? "Atenção: há lacunas a corrigir" : n <= 7 ? "Risco alto de autuação" : "Risco crítico de autuação";
   const list = gaps.map((x) => `- ${x.q.replace(/\?$/, "")} (${ans[x.id] === "dk" ? "não sei" : "não"})`).join("\n");
 
-  const send = (ev: FormEvent) => {
-    ev.preventDefault();
-    const msg =
-      `Olá! Sou ${f.n.trim()}, da empresa ${f.e.trim()} (${f.q} funcionários). Fiz o teste de conformidade em SST e ficaram ${n} pendência(s):\n${list}\n\nQuero o diagnóstico gratuito. (Origem: ${origin} /conformidade)`;
-    gt("conformidade_whatsapp", { pendencias: n });
-    window.open(waLink(msg), "_blank", "noopener");
-  };
+  const resumo = Object.fromEntries([
+    ["pendencias", n],
+    ["origem_campanha", origin],
+    ...QUESTIONS.map((x) => [x.id, ans[x.id] ?? null]),
+  ]) as Record<string, string | number | null>;
+  const msg = `Olá! Fiz o teste de conformidade em SST e ficaram ${n} pendência(s):\n${list}\n\nQuero o diagnóstico gratuito. (Origem: ${origin} /conformidade)`;
 
   return (
     <SiteLayout>
@@ -133,7 +131,30 @@ function Page() {
             </div>
           )}
 
-          {step === "result" && (
+          {step === "result" && !unlocked && (
+            <div className="cfr">
+              <p className="cfk">Teste concluído</p>
+              <h1>O seu resultado está pronto</h1>
+              <p className="cfl">Digite seus dados para ver quais itens ficaram pendentes na sua empresa e o que cada um pode causar.</p>
+              <div className="tk">
+                <ToolStyles />
+                <LeadGate
+                  origem="conformidade-sst"
+                  titulo="Veja o resultado do seu teste"
+                  chamada="Informe seus dados para liberar o resultado completo, com as pendências da sua empresa."
+                  resultado={resumo}
+                  unlocked={unlocked}
+                  onUnlock={() => {
+                    setUnlocked(true);
+                    gt("conformidade_resultado", { pendencias: n });
+                    window.scrollTo({ top: 0, behavior: "smooth" });
+                  }}
+                />
+              </div>
+            </div>
+          )}
+
+          {step === "result" && unlocked && (
             <div className="cfr">
               <p className="cfk">Seu resultado</p>
               <h1>{n === 0 ? "Parabéns: nenhuma pendência nos itens básicos" : `${n} de ${QUESTIONS.length} itens estão pendentes`}</h1>
@@ -153,24 +174,13 @@ function Page() {
                 Este teste cobre só os itens mínimos. O que de fato se aplica depende do grau de risco, das funções e do porte da empresa, e algumas empresas pequenas têm regras simplificadas.
               </p>
               <div className="cfform">
-                <h2>{n === 0 ? "Quer conferir o resto com a Venge?" : "Quer corrigir isso? Receba o diagnóstico gratuito"}</h2>
-                <p>Retorno em até 24 horas. A conversa abre no WhatsApp já com o seu resultado.</p>
-                <form onSubmit={send}>
-                  <label htmlFor="cn">Seu nome</label>
-                  <input id="cn" required value={f.n} onChange={(e) => setF({ ...f, n: e.target.value })} placeholder="Como podemos te chamar?" />
-                  <label htmlFor="ce">Empresa</label>
-                  <input id="ce" required value={f.e} onChange={(e) => setF({ ...f, e: e.target.value })} placeholder="Nome da empresa" />
-                  <label htmlFor="cq">Número de funcionários</label>
-                  <select id="cq" value={f.q} onChange={(e) => setF({ ...f, q: e.target.value })}>
-                    {SIZES.map((o) => <option key={o}>{o}</option>)}
-                  </select>
-                  <button className="btn btn-lim" type="submit">Enviar pelo WhatsApp →</button>
-                  <p className="fine">
-                    Ao enviar, você abre o WhatsApp com a mensagem pronta. Nenhum dado é guardado neste site. Veja os <Link to="/termos" style={{ textDecoration: "underline" }}>termos</Link> e a <Link to="/privacidade" style={{ textDecoration: "underline" }}>política de privacidade</Link>.
-                  </p>
-                </form>
+                <h2>{n === 0 ? "Quer conferir o resto com a Venge?" : "Quer corrigir isso? Fale com a Venge agora"}</h2>
+                <p>Recebemos os seus dados e retornamos em até 24 horas. Se preferir adiantar, chame direto no WhatsApp com o resultado já preenchido.</p>
+                <a className="btn btn-pet" href={waLink(msg)} target="_blank" rel="noopener" onClick={() => gt("conformidade_whatsapp", { pendencias: n })}>
+                  Chamar no WhatsApp →
+                </a>
               </div>
-              <button className="cfs" onClick={() => { setAns({}); setI(0); setStep("quiz"); }}>Refazer o teste</button>
+              <button className="cfs" onClick={() => { setAns({}); setI(0); setUnlocked(false); setStep("quiz"); }}>Refazer o teste</button>
             </div>
           )}
         </div>

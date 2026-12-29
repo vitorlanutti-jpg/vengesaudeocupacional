@@ -9,6 +9,7 @@ export const ORIGENS = [
   "radar-gestao",
   "planilha-financeira",
   "planejamento-2027",
+  "conformidade-sst",
 ] as const;
 
 const Resultado = z.record(
