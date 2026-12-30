@@ -50,11 +50,6 @@ export const POSTS: Post[] = [
         t: "p",
         v: "A informação vem da Polícia Civil. Segundo a corporação, o laudo ficou pronto sete dias depois do acidente, mas não responde à pergunta central do caso: o que matou o trabalhador. Para tentar chegar a essa resposta, a polícia aguardava o exame toxicológico complementar e os demais laudos periciais.",
       },
-      {
-        t: "gate",
-        titulo: "Continue lendo: o que a polícia já apurou",
-        chamada: "Deixe seus dados para liberar a matéria completa, com a cronologia do acidente, o que a polícia ainda não confirmou e o que a segurança do trabalho cobra de quem lida com gás.",
-      },
       { t: "h2", v: "O que se sabe até agora" },
       {
         t: "ul",
@@ -66,6 +61,11 @@ export const POSTS: Post[] = [
           "O caso foi registrado como morte suspeita. A perícia técnica foi acionada, o corpo foi levado ao IML de Presidente Prudente, testemunhas foram ouvidas e um inquérito vai apurar a dinâmica do acidente e eventual responsabilização, se houver.",
           "Corpo de Bombeiros, Defesa Civil e Polícia Militar atuaram na ocorrência.",
         ],
+      },
+      {
+        t: "gate",
+        titulo: "Continue lendo: o que a polícia ainda não confirmou",
+        chamada: "Deixe seus dados para liberar a matéria completa, com o que a polícia ainda não confirmou, a nota da empresa e o que a segurança do trabalho cobra de quem lida com gás.",
       },
       { t: "h2", v: "O que a polícia ainda não confirmou" },
       {
