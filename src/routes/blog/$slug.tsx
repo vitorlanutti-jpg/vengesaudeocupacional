@@ -54,6 +54,12 @@ function PostPage() {
       <section className="pg">
         <div className="wrap">
           <article className="post">
+            {p.image && (
+              <figure className="pfig">
+                <img src={p.image.src} alt={p.image.alt} width={1200} height={800} loading="eager" />
+                <figcaption>{p.image.caption} <b>{p.image.credit}</b></figcaption>
+              </figure>
+            )}
             {p.body.map((b, i) => {
               if (b.t === "h2") return <h2 key={i}>{b.v}</h2>;
               if (b.t === "p") return <p key={i}>{b.v}</p>;
@@ -81,6 +87,11 @@ function PostPage() {
                 <p>{f.a}</p>
               </details>
             ))}
+            {p.sources && (
+              <p className="psrc">
+                <strong>Fonte:</strong> {p.sources.join(" ")}
+              </p>
+            )}
             {svc && (
               <p style={{ marginTop: 28 }}>
                 Serviço relacionado:{" "}

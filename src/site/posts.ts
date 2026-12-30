@@ -18,9 +18,103 @@ export type Post = {
   intro: string;
   body: Block[];
   faq: Faq[];
+  image?: { src: string; alt: string; caption: string; credit: string };
+  sources?: string[];
 };
 
 export const POSTS: Post[] = [
+  {
+    slug: "narandiba-laudo-nao-aponta-causa-da-morte-de-trabalhador-apos-vazamento-de-gas-em-usina",
+    title: "Narandiba: 19 dias após o vazamento de gás em usina, laudo não aponta a causa da morte do trabalhador",
+    metaTitle: "Narandiba: laudo não aponta causa da morte de trabalhador após vazamento de gás em usina | Venge",
+    description:
+      "Laudo necroscópico de Rafael Ferreira da Silva, 26 anos, registra causa indeterminada. Entenda o que a polícia já apurou, o que falta esclarecer e o que a segurança do trabalho exige de quem lida com gás.",
+    date: "2026-12-30",
+    minutes: 4,
+    service: "pgr",
+    image: {
+      src: "/blog/usina-narandiba-portaria.jpg",
+      alt: "Portaria de uma usina, com carro branco na entrada e trabalhadores ao fundo",
+      caption: "Portaria de usina da região.",
+      credit: "Foto: g1",
+    },
+    sources: [
+      "g1 Presidente Prudente e Região / TV TEM, reportagem publicada em 30/12/2026, sobre o laudo necroscópico e o acidente de 11/12/2026 em usina de Narandiba (SP).",
+    ],
+    intro:
+      "Dezenove dias depois de um vazamento de gás em uma usina de Narandiba, no Oeste Paulista, a morte do trabalhador Rafael Ferreira da Silva, de 26 anos, continua sem causa definida. O laudo necroscópico, concluído em 18 de dezembro e divulgado nesta quarta-feira (30), registra a causa como indeterminada e a esclarecer.",
+    body: [
+      {
+        t: "p",
+        v: "A informação vem da Polícia Civil. Segundo a corporação, o laudo ficou pronto sete dias depois do acidente, mas não responde à pergunta central do caso: o que matou o trabalhador. Para tentar chegar a essa resposta, a polícia aguardava o exame toxicológico complementar e os demais laudos periciais.",
+      },
+      { t: "h2", v: "O que se sabe até agora" },
+      {
+        t: "ul",
+        v: [
+          "O acidente aconteceu em 11 de dezembro, durante o descarte de biometano. Essa é a análise preliminar da Polícia Militar, segundo a qual a vítima teria inalado o gás.",
+          "Dois funcionários da usina foram atingidos. Rafael morreu no local, de acordo com a Polícia Civil.",
+          "O outro trabalhador, de 25 anos, foi levado ao Hospital Regional de Presidente Prudente, passou pela UTI e recebeu alta depois de uma semana internado.",
+          "Segundo a Polícia Militar, a equipe do pronto-socorro municipal informou que as vítimas chegaram socorridas pela ambulância da própria empresa, com quadro de intoxicação por gás biometano. O vazamento foi controlado.",
+          "O caso foi registrado como morte suspeita. A perícia técnica foi acionada, o corpo foi levado ao IML de Presidente Prudente, testemunhas foram ouvidas e um inquérito vai apurar a dinâmica do acidente e eventual responsabilização, se houver.",
+          "Corpo de Bombeiros, Defesa Civil e Polícia Militar atuaram na ocorrência.",
+        ],
+      },
+      { t: "h2", v: "O que a polícia ainda não confirmou" },
+      {
+        t: "p",
+        v: "A Polícia Civil informou que, até o momento, não há confirmação de irregularidades nos procedimentos de segurança nem no descarte do biometano. As circunstâncias seguem sob investigação. Em outras palavras: o laudo não atribui a morte a uma causa, e a investigação não apontou, por enquanto, falha de procedimento. Qualquer conclusão além disso seria especulação.",
+      },
+      {
+        t: "p",
+        v: "Em nota enviada ao g1 e à TV TEM, a Usina Cocal afirmou que a equipe da empresa prestou os primeiros socorros e acionou o Corpo de Bombeiros. A empresa disse lamentar profundamente o ocorrido, se solidarizar com familiares, amigos e colegas, manter acolhimento e assistência às famílias e apurar as circunstâncias do acidente com rigor.",
+      },
+      { t: "h2", v: "Por que um laudo \"indeterminado\" não encerra o assunto" },
+      {
+        t: "p",
+        v: "Quando a causa da morte fica em aberto, o peso da investigação passa para o que veio antes do acidente: como a tarefa foi planejada, que riscos estavam mapeados, quais controles existiam e se eles funcionaram. É nesse ponto que a segurança do trabalho entra, e é onde as empresas costumam ser cobradas, na esfera policial, trabalhista e previdenciária.",
+      },
+      { t: "h2", v: "O que a segurança do trabalho cobra de quem lida com gás" },
+      {
+        t: "p",
+        v: "A Venge não tem informação própria sobre esse caso e não afirma que houve falha na usina. O que segue é o que a legislação exige, de forma geral, de qualquer empresa cuja atividade envolva gases e atmosferas perigosas. Conforme a atividade, entram normas como a NR-20 (inflamáveis e combustíveis) e a NR-33 (espaços confinados).",
+      },
+      {
+        t: "ul",
+        v: [
+          "Risco mapeado: o PGR precisa trazer o inventário de riscos da atividade com plano de ação, e a tarefa de descarte de gás é exatamente o tipo de operação que precisa estar ali.",
+          "Procedimento escrito e treinamento: quem executa a tarefa deve saber o passo a passo, os sinais de vazamento e o que fazer em emergência, com treinamento registrado e válido.",
+          "Monitoramento e proteção: detecção de gás quando o risco exige, proteção respiratória adequada e sistemas de bloqueio e alívio funcionando.",
+          "Plano de emergência e resgate: socorro rápido, sem que o resgatista vire a segunda vítima.",
+          "Investigação e comunicação: depois do acidente, a empresa deve apurar as causas para corrigi-las e emitir a CAT até o primeiro dia útil seguinte.",
+        ],
+      },
+      {
+        t: "cta",
+        v: "Se uma investigação batesse hoje na sua empresa, os documentos de SST estariam em ordem? Faça o teste de 2 minutos e veja onde estão as pendências.",
+        label: "Fazer o teste de conformidade",
+        to: "/conformidade",
+      },
+      {
+        t: "p",
+        v: "O caso segue em apuração. Este texto será revisto se a polícia divulgar o resultado do exame toxicológico ou a conclusão do inquérito.",
+      },
+    ],
+    faq: [
+      {
+        q: "O que o laudo de Narandiba concluiu sobre a morte do trabalhador?",
+        a: "O laudo necroscópico, concluído em 18 de dezembro, registrou a causa da morte como indeterminada e a esclarecer, segundo a Polícia Civil. A polícia aguardava o exame toxicológico complementar e outros laudos periciais.",
+      },
+      {
+        q: "Houve irregularidade de segurança na usina?",
+        a: "Até a reportagem do g1 de 30/12/2026, a Polícia Civil informou que não havia confirmação de irregularidades nos procedimentos de segurança ou no descarte de biometano. A investigação continua.",
+      },
+      {
+        q: "Quando a empresa é obrigada a emitir a CAT?",
+        a: "A Comunicação de Acidente de Trabalho deve ser emitida até o primeiro dia útil seguinte ao acidente. Em caso de morte, a comunicação é imediata.",
+      },
+    ],
+  },
   {
     slug: "quanto-custa-um-funcionario-clt-em-2027-conta-completa-com-exemplo",
     title: "Quanto custa um funcionário CLT em 2027: a conta completa, com exemplo",

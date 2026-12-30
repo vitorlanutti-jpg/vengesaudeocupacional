@@ -152,4 +152,10 @@ form .fine a{color:var(--lim)}
 .cfform h2{font-size:clamp(24px,4.6vw,32px);margin-bottom:8px}
 .cfform>p{color:var(--mut);margin-bottom:18px}
 .cfform form{background:var(--pet);color:var(--cre);border-radius:20px;padding:22px}
+
+.pfig{margin:0 0 26px}
+.pfig img{width:100%;height:auto;border-radius:16px;border:1px solid var(--line)}
+.pfig figcaption{font-size:13.5px;color:var(--mut);margin-top:8px}
+.pfig figcaption b{font-weight:600;color:var(--ink)}
+.psrc{font-size:14.5px!important;color:var(--mut)!important;border-top:1px solid var(--line);padding-top:16px;margin-top:30px!important}
 `;
