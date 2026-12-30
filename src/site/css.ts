@@ -158,4 +158,5 @@ form .fine a{color:var(--lim)}
 .pfig figcaption{font-size:13.5px;color:var(--mut);margin-top:8px}
 .pfig figcaption b{font-weight:600;color:var(--ink)}
 .psrc{font-size:14.5px!important;color:var(--mut)!important;border-top:1px solid var(--line);padding-top:16px;margin-top:30px!important}
+.gated.lock{max-height:150px;overflow:hidden;pointer-events:none;user-select:none;-webkit-mask-image:linear-gradient(#000,transparent);mask-image:linear-gradient(#000,transparent)}
 `;

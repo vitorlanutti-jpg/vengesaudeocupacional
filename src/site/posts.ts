@@ -5,7 +5,9 @@ export type Block =
   | { t: "p"; v: string }
   | { t: "ul"; v: string[] }
   | { t: "table"; head: string[]; rows: string[][] }
-  | { t: "cta"; v: string; label: string; to: string };
+  | { t: "cta"; v: string; label: string; to: string }
+  // a partir daqui o texto só é liberado depois do cadastro (nome, e-mail e WhatsApp)
+  | { t: "gate"; titulo: string; chamada: string };
 
 export type Post = {
   slug: string;
@@ -47,6 +49,11 @@ export const POSTS: Post[] = [
       {
         t: "p",
         v: "A informação vem da Polícia Civil. Segundo a corporação, o laudo ficou pronto sete dias depois do acidente, mas não responde à pergunta central do caso: o que matou o trabalhador. Para tentar chegar a essa resposta, a polícia aguardava o exame toxicológico complementar e os demais laudos periciais.",
+      },
+      {
+        t: "gate",
+        titulo: "Continue lendo: o que a polícia já apurou",
+        chamada: "Deixe seus dados para liberar a matéria completa, com a cronologia do acidente, o que a polícia ainda não confirmou e o que a segurança do trabalho cobra de quem lida com gás.",
       },
       { t: "h2", v: "O que se sabe até agora" },
       {

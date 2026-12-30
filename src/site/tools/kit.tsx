@@ -184,6 +184,8 @@ export function LeadGate({
   resultado,
   onUnlock,
   unlocked,
+  compact = false,
+  botao = "Liberar o resultado →",
 }: {
   origem: Origem;
   titulo: string;
@@ -191,6 +193,9 @@ export function LeadGate({
   resultado: Record<string, string | number | boolean | null>;
   onUnlock: () => void;
   unlocked: boolean;
+  /** cadastro básico: só nome, e-mail e WhatsApp */
+  compact?: boolean;
+  botao?: string;
 }) {
   const [auto, setAuto] = useState<"idle" | "busy" | "failed">("idle");
   useEffect(() => {
@@ -258,6 +263,7 @@ export function LeadGate({
       const r = await saveLead({
         data: {
           ...v,
+          ...(compact ? { cargo: "", empresa: "", funcionarios: "", ramo: "" } : {}),
           origem,
           resultado,
           consentimento: true as const,
@@ -266,7 +272,7 @@ export function LeadGate({
       });
       if (r.ok) {
         const { site: _isca, ...contato } = v;
-        writeStored(contato);
+        writeStored(compact ? { ...contato, cargo: "", empresa: "", funcionarios: "", ramo: "" } : contato);
         gt("lead_ferramenta", { origem });
         onUnlock();
       } else setErr(r.error);
@@ -310,11 +316,13 @@ export function LeadGate({
               autoComplete="tel"
             />
           </div>
+          {!compact && (
+            <>
           <div>
             <label htmlFor="g-emp">Empresa</label>
             <input
               id="g-emp"
-              required
+              required={!compact}
               value={v.empresa}
               onChange={set("empresa")}
               autoComplete="organization"
@@ -344,6 +352,8 @@ export function LeadGate({
               ))}
             </select>
           </div>
+            </>
+          )}
         </div>
         <div
           aria-hidden="true"
@@ -375,7 +385,7 @@ export function LeadGate({
           </div>
         ) : null}
         <button className="btn btn-lim" type="submit" disabled={busy}>
-          {busy ? "Enviando..." : "Liberar o resultado →"}
+          {busy ? "Enviando..." : botao}
         </button>
         <p className="fine">Seus dados ficam com a Venge. Não vendemos nem repassamos contatos.</p>
       </form>
